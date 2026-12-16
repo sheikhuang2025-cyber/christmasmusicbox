@@ -47,6 +47,44 @@
       user-select: none;
     }
 
+    /* 鍵盤與報讀器焦點高對比外框（WCAG 2.4.7） */
+    :focus-visible {
+      outline: 3px solid #ffe07d !important;
+      outline-offset: 2px !important;
+      box-shadow: 0 0 0 5px rgba(220, 53, 53, 0.75) !important;
+    }
+
+    /* 螢幕報讀器專用隱藏文字 */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* 跳至主要內容快速連結（鍵盤與報讀器友善） */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 12px;
+      z-index: 100;
+      background: #ffd97d;
+      color: #121b16;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+
     /* 鎖定外層視窗為 100dvh，徹底消除整頁上下滑動跑掉主面板的問題 */
     html, body {
       margin: 0;
@@ -318,7 +356,7 @@
     .visualizer-box {
       position: relative;
       width: 100%;
-      height: 88px;
+      height: 76px;
       border-radius: var(--radius-lg);
       background: radial-gradient(circle at 50% 35%, #255a42 0%, #0a1d14 92%);
       border: 1px solid rgba(255, 217, 125, 0.38);
@@ -329,17 +367,17 @@
 
     @media (min-width: 860px) {
       .visualizer-box {
-        height: 170px;
+        height: 150px;
       }
     }
 
     /* 特大字模式在直向螢幕進一步精簡舞台高度，確保不擠壓歌單 */
     html[data-font-scale="xlarge"] .visualizer-box {
-      height: 72px;
+      height: 62px;
     }
     @media (min-width: 860px) {
       html[data-font-scale="xlarge"] .visualizer-box {
-        height: 155px;
+        height: 140px;
       }
     }
 
@@ -529,12 +567,17 @@
       gap: 8px;
     }
 
+    .setting-inline-row.top-align {
+      align-items: flex-start;
+    }
+
     .setting-tag {
       font-size: 0.84rem;
       color: var(--accent-gold);
       min-width: 2.4rem;
       font-weight: 800;
       flex-shrink: 0;
+      padding-top: 2px;
     }
 
     .chip-group {
@@ -544,19 +587,35 @@
       gap: 6px;
     }
 
+    /* 8 種經典聖誕樂器 4x2 高對比網格按鈕 */
+    .tone-grid-8 {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    @media (max-width: 420px) {
+      .tone-grid-8 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     .chip-btn {
-      min-height: 38px;
-      padding: 4px 6px;
+      min-height: 36px;
+      padding: 4px 5px;
       border-radius: var(--radius-md);
       border: 1.5px solid rgba(255, 217, 125, 0.28);
       background: var(--bg-panel);
       color: #ffffff;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
+      line-height: 1.15;
       transition: all 0.15s ease;
     }
 
@@ -564,10 +623,29 @@
       transform: scale(0.96);
     }
 
-    .chip-btn.active {
-      background: linear-gradient(135deg, rgba(220, 53, 53, 0.55), rgba(255, 217, 125, 0.28));
+    .chip-btn.active,
+    .chip-btn[aria-checked="true"] {
+      background: linear-gradient(135deg, rgba(220, 53, 53, 0.62), rgba(255, 217, 125, 0.3));
       border-color: var(--accent-gold);
       color: var(--accent-gold);
+    }
+
+    /* 鍵盤快捷鍵提示折疊列 */
+    .kbd-help-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      background: rgba(9, 24, 17, 0.55);
+      border: 1px solid rgba(255, 217, 125, 0.2);
+      border-radius: 10px;
+      padding: 4px 9px;
+    }
+
+    .kbd-help-text {
+      line-height: 1.3;
     }
 
     /* 音量滑桿列 */
@@ -843,8 +921,16 @@
   </style>
 </head>
 <body>
-  <!-- 背景飄雪畫布 -->
-  <canvas id="snowCanvas"></canvas>
+  <!-- 無障礙快速跳轉連結 -->
+  <a href="#mainPlayerPanel" class="skip-link">跳至隨身聽控制面板</a>
+  <a href="#playlistPanel" class="skip-link" style="left: 190px;">跳至聖誕歌單</a>
+
+  <!-- 螢幕報讀器專用即時語音播報區域（VoiceOver / TalkBack） -->
+  <div id="srLivePolite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="srLiveAssertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- 背景飄雪畫布（純裝飾，對報讀器隱藏） -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
   <!-- 頂部聖誕閃爍小燈串 -->
   <div class="fairy-lights-bar" aria-hidden="true">
@@ -867,14 +953,14 @@
 
       <div class="top-controls-right">
         <!-- 三段字體大小即時切換 -->
-        <div class="font-switcher" role="group" aria-label="字體大小切換">
-          <button type="button" class="font-btn" data-scale="normal">標準</button>
-          <button type="button" class="font-btn active" data-scale="large">大字</button>
-          <button type="button" class="font-btn" data-scale="xlarge">特大</button>
+        <div class="font-switcher" role="radiogroup" aria-label="字體大小設定">
+          <button type="button" class="font-btn" role="radio" aria-checked="false" data-scale="normal" aria-label="標準字體">標準</button>
+          <button type="button" class="font-btn active" role="radio" aria-checked="true" data-scale="large" aria-label="大字體模式">大字</button>
+          <button type="button" class="font-btn" role="radio" aria-checked="false" data-scale="xlarge" aria-label="特大字體模式">特大</button>
         </div>
 
-        <div class="status-pill">
-          <span class="status-dot" id="statusDot"></span>
+        <div class="status-pill" role="status" aria-label="目前播放狀態">
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
           <span id="statusText">待機中</span>
         </div>
       </div>
@@ -883,42 +969,58 @@
     <!-- 主體雙區（上方/左側固定主控台 + 下方/右側獨立捲動大字歌單） -->
     <main class="main-grid">
       <!-- 隨身聽主機面板（永遠固定在畫面上） -->
-      <section class="card player-panel" aria-label="隨身聽控制面板">
-        <!-- 聖誕樹、禮物與音頻光條舞台 -->
+      <section id="mainPlayerPanel" class="card player-panel" aria-label="隨身聽主控台">
+        <!-- 聖誕樹、禮物與音頻光條舞台（對報讀器隱藏純視覺動畫，保留狀態標籤） -->
         <div class="visualizer-box">
-          <canvas id="visualizerCanvas"></canvas>
-          <span class="visualizer-badge" id="toneBadge">音色：音樂盒</span>
+          <canvas id="visualizerCanvas" aria-hidden="true"></canvas>
+          <span class="visualizer-badge" id="toneBadge">樂器：音樂盒</span>
           <span class="bpm-badge" id="tempoBadge">132 BPM · 1.0x</span>
         </div>
 
         <!-- 曲目名稱 -->
-        <div class="track-header">
+        <div class="track-header" aria-label="目前選取曲目">
           <h2 class="track-title-zh" id="currentTitleZh">鈴兒響叮噹</h2>
-          <p class="track-title-en" id="currentTitleEn">Jingle Bells</p>
+          <p class="track-title-en" id="currentTitleEn" lang="en">Jingle Bells</p>
         </div>
 
         <!-- 播放進度條 -->
         <div class="progress-section">
-          <span class="time-label" id="elapsedTime">00:00</span>
-          <div class="progress-touch-area" id="progressBarArea" role="slider" aria-label="播放進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <span class="time-label" id="elapsedTime" aria-hidden="true">00:00</span>
+          <div
+            class="progress-touch-area"
+            id="progressBarArea"
+            role="slider"
+            aria-label="播放進度調整（可用左右方向鍵微調 5 秒）"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-valuetext="第 0 秒，共 29 秒"
+            tabindex="0"
+          >
             <div class="progress-track">
               <div class="progress-fill" id="progressFill"></div>
             </div>
             <div class="progress-thumb" id="progressThumb"></div>
           </div>
-          <span class="time-label right" id="totalTime">00:00</span>
+          <span class="time-label right" id="totalTime" aria-hidden="true">00:00</span>
         </div>
 
         <!-- 主要播放控制按鈕 -->
-        <div class="transport-controls">
-          <button type="button" class="btn-control active-mode" id="btnLoop" title="切換循環模式" aria-label="循環模式">
-            <svg id="iconLoopAll" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <div class="transport-controls" role="group" aria-label="播放控制按鈕">
+          <button
+            type="button"
+            class="btn-control active-mode"
+            id="btnLoop"
+            aria-label="循環模式：目前為全部曲目循環，點擊切換為單曲循環"
+            aria-pressed="false"
+          >
+            <svg id="iconLoopAll" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="17 1 21 5 17 9"></polyline>
               <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
               <polyline points="7 23 3 19 7 15"></polyline>
               <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
             </svg>
-            <svg id="iconLoopOne" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <svg id="iconLoopOne" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
               <polyline points="17 1 21 5 17 9"></polyline>
               <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
               <polyline points="7 23 3 19 7 15"></polyline>
@@ -927,76 +1029,94 @@
             </svg>
           </button>
 
-          <button type="button" class="btn-control" id="btnPrev" title="上一首" aria-label="上一首">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="btn-control" id="btnPrev" aria-label="上一首曲目">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="19 20 9 12 19 4 19 20"></polygon>
               <line x1="5" y1="19" x2="5" y2="5"></line>
             </svg>
           </button>
 
-          <button type="button" class="btn-play-main" id="btnPlayPause" title="播放或暫停" aria-label="播放">
-            <svg id="iconPlay" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+          <button type="button" class="btn-play-main" id="btnPlayPause" aria-label="開始播放，鈴兒響叮噹">
+            <svg id="iconPlay" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
               <polygon points="6 4 20 12 6 20 6 4"></polygon>
             </svg>
-            <svg id="iconPause" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <svg id="iconPause" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
               <rect x="6" y="4" width="4" height="16" rx="1"></rect>
               <rect x="14" y="4" width="4" height="16" rx="1"></rect>
             </svg>
           </button>
 
-          <button type="button" class="btn-control" id="btnNext" title="下一首" aria-label="下一首">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="btn-control" id="btnNext" aria-label="下一首曲目">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="5 4 15 12 5 20 5 4"></polygon>
               <line x1="19" y1="5" x2="19" y2="19"></line>
             </svg>
           </button>
 
-          <button type="button" class="btn-control" id="btnStop" title="停止並歸零" aria-label="停止">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <button type="button" class="btn-control" id="btnStop" aria-label="停止播放並回到曲目開頭">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <rect x="6" y="6" width="12" height="12" rx="2"></rect>
             </svg>
           </button>
         </div>
 
-        <!-- 大字設定區：音色 / 速度 / 音量 -->
+        <!-- 大字設定區：8 種經典樂器 / 速度 / 音量 -->
         <div class="settings-compact">
-          <div class="setting-inline-row">
-            <span class="setting-tag">音色</span>
-            <div class="chip-group" id="toneGroup">
-              <button type="button" class="chip-btn active" data-tone="musicbox">音樂盒</button>
-              <button type="button" class="chip-btn" data-tone="chiptune">復古 8-Bit</button>
-              <button type="button" class="chip-btn" data-tone="warmchime">溫暖風琴</button>
+          <div class="setting-inline-row top-align">
+            <span class="setting-tag" id="labelToneGroup">樂器</span>
+            <div class="tone-grid-8" id="toneGroup" role="radiogroup" aria-labelledby="labelToneGroup">
+              <button type="button" class="chip-btn active" role="radio" aria-checked="true" data-tone="musicbox" aria-label="樂器 1：音樂盒">音樂盒</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="celesta" aria-label="樂器 2：鋼片琴">鋼片琴</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="organ" aria-label="樂器 3：教堂管風琴">教堂管風琴</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="bells" aria-label="樂器 4：聖誕鐘琴">聖誕鐘琴</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="strings" aria-label="樂器 5：溫暖弦樂">溫暖弦樂</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="epiano" aria-label="樂器 6：電鋼琴">電鋼琴</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="brass" aria-label="樂器 7：節慶銅管">節慶銅管</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="chiptune" aria-label="樂器 8：復古 8-Bit">復古 8-Bit</button>
             </div>
           </div>
 
           <div class="setting-inline-row">
-            <span class="setting-tag">速度</span>
-            <div class="chip-group" id="speedGroup">
-              <button type="button" class="chip-btn" data-speed="0.8">慢速 0.8x</button>
-              <button type="button" class="chip-btn active" data-speed="1.0">標準 1.0x</button>
-              <button type="button" class="chip-btn" data-speed="1.2">輕快 1.2x</button>
+            <span class="setting-tag" id="labelSpeedGroup">速度</span>
+            <div class="chip-group" id="speedGroup" role="radiogroup" aria-labelledby="labelSpeedGroup">
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-speed="0.8" aria-label="慢速 0.8 倍">慢速 0.8x</button>
+              <button type="button" class="chip-btn active" role="radio" aria-checked="true" data-speed="1.0" aria-label="標準 1.0 倍">標準 1.0x</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-speed="1.2" aria-label="輕快 1.2 倍">輕快 1.2x</button>
             </div>
           </div>
 
           <div class="setting-inline-row">
-            <span class="setting-tag">音量</span>
+            <span class="setting-tag" id="labelVolume">音量</span>
             <div class="volume-inline">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd97d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd97d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
               </svg>
-              <input type="range" id="volumeSlider" min="0" max="100" value="80" aria-label="主音量滑桿" />
-              <span class="volume-val" id="volumeText">80%</span>
+              <input
+                type="range"
+                id="volumeSlider"
+                min="0"
+                max="100"
+                value="80"
+                aria-labelledby="labelVolume"
+                aria-valuetext="音量百分之 80"
+              />
+              <span class="volume-val" id="volumeText" aria-hidden="true">80%</span>
             </div>
+          </div>
+
+          <!-- 外接鍵盤與報讀器操作小提示 -->
+          <div class="kbd-help-bar" aria-label="鍵盤快捷鍵提示">
+            <span class="kbd-help-text">⌨️ 快捷鍵：空白鍵 播放/暫停 · ←/→ 切歌 · ↑/↓ 音量 · 1~8 切換樂器</span>
           </div>
         </div>
       </section>
 
       <!-- 獨立捲動播放清單（寬敞雙層大字列表，共 15 首） -->
-      <section class="card playlist-panel" aria-label="聖誕歌曲清單">
+      <section id="playlistPanel" class="card playlist-panel" aria-label="精選聖誕歌單，共 15 首">
         <div class="playlist-header">
           <h2 class="playlist-title">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 18V5l12-2v13"></path>
               <circle cx="6" cy="18" r="3"></circle>
               <circle cx="18" cy="16" r="3"></circle>
@@ -1006,22 +1126,34 @@
           <span class="playlist-count" id="playlistCountBadge">共 15 首</span>
         </div>
 
-        <div class="song-list" id="songListContainer">
+        <div class="song-list" id="songListContainer" role="list" aria-label="聖誕歌曲列表">
           <!-- 由 JavaScript 動態產生 15 首寬敞大字曲目列 -->
         </div>
       </section>
     </main>
   </div>
 
-  <!-- 提示氣泡 -->
-  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+  <!-- 視覺提示氣泡（純視覺，語音改由專屬 aria-live 區播報避免重複唸兩次） -->
+  <div class="toast" id="toastBox" aria-hidden="true"></div>
 
   <script>
     /**
      * ============================================================================
-     * 聖誕歌曲隨身聽 · 15 首經典聖誕曲目庫與多軌合成引擎（高可讀性大字版）
+     * 聖誕歌曲隨身聽 · 15 首經典聖誕曲目庫與 8 種樂器合成引擎（無障礙大字版）
      * ============================================================================
      */
+
+    // 8 種經典聖誕樂器名稱與描述對照表
+    const INSTRUMENT_INFO = {
+      musicbox: { name: "音樂盒", desc: "清脆八音盒泛音" },
+      celesta: { name: "鋼片琴", desc: "胡桃鉗般晶瑩夢幻鐘片" },
+      organ: { name: "教堂管風琴", desc: "多八度聖詩飽滿共鳴" },
+      bells: { name: "聖誕鐘琴", desc: "金屬教堂大鐘共鳴" },
+      strings: { name: "溫暖弦樂", desc: "柔和交響弦樂合奏" },
+      epiano: { name: "電鋼琴", desc: "溫暖爵士電鋼琴顫音" },
+      brass: { name: "節慶銅管", desc: "明亮慶典游行銅管" },
+      chiptune: { name: "復古 8-Bit", desc: "懷舊遊戲機電子音色" }
+    };
 
     // 產生頂部 22 顆閃爍聖誕小燈泡
     (() => {
@@ -1779,58 +1911,127 @@
         const freq = NOTE_FREQ[noteName];
         if (!freq || !this.ctx) return;
 
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
+        const endTime = startTime + Math.max(0.08, durationSec);
 
-        let peakGain = isMelody ? 0.24 : 0.085;
-        let attack = 0.015;
-        let release = Math.min(0.18, durationSec * 0.35);
-
-        if (this.tonePreset === "musicbox") {
-          osc.type = isMelody ? "sine" : "triangle";
-          peakGain = isMelody ? 0.28 : 0.075;
-          attack = 0.008;
-
-          if (isMelody) {
-            const overtoneOsc = this.ctx.createOscillator();
-            const overtoneGain = this.ctx.createGain();
-            overtoneOsc.type = "sine";
-            overtoneOsc.frequency.setValueAtTime(freq * 2, startTime);
-
-            overtoneGain.gain.setValueAtTime(0.0001, startTime);
-            overtoneGain.gain.linearRampToValueAtTime(0.06, startTime + 0.006);
-            overtoneGain.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.min(0.35, durationSec));
-
-            overtoneOsc.connect(overtoneGain);
-            overtoneGain.connect(this.masterGain);
-            overtoneOsc.start(startTime);
-            overtoneOsc.stop(startTime + durationSec + 0.05);
+        // 輔助函式：建立單一振盪器並套用 ADSR 包絡線
+        const playPartial = (type, partialFreq, peak, attack, decayTime, sustainRatio, release, detuneCents = 0, filterFreq = 0) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(partialFreq, startTime);
+          if (detuneCents !== 0) {
+            osc.detune.setValueAtTime(detuneCents, startTime);
           }
-        } else if (this.tonePreset === "chiptune") {
-          osc.type = isMelody ? "square" : "triangle";
-          peakGain = isMelody ? 0.13 : 0.11;
-          attack = 0.01;
-          release = 0.05;
-        } else {
-          osc.type = "triangle";
-          peakGain = isMelody ? 0.26 : 0.11;
-          attack = 0.045;
-          release = 0.15;
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(peak, startTime + attack);
+
+          if (decayTime > 0) {
+            const sustainLevel = Math.max(0.0001, peak * sustainRatio);
+            gain.gain.exponentialRampToValueAtTime(sustainLevel, Math.min(endTime, startTime + attack + decayTime));
+          } else {
+            gain.gain.setValueAtTime(peak * sustainRatio, Math.max(startTime + attack, endTime - release));
+          }
+
+          gain.gain.exponentialRampToValueAtTime(0.0001, endTime + release);
+
+          if (filterFreq > 0) {
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(filterFreq, startTime);
+            filter.frequency.exponentialRampToValueAtTime(Math.max(300, filterFreq * 0.45), endTime + release);
+            osc.connect(filter);
+            filter.connect(gain);
+          } else {
+            osc.connect(gain);
+          }
+
+          gain.connect(this.masterGain);
+          osc.start(startTime);
+          osc.stop(endTime + release + 0.03);
+        };
+
+        switch (this.tonePreset) {
+          case "musicbox": {
+            // 1. 音樂盒：清脆基音＋高八度短促鈴片泛音
+            playPartial(isMelody ? "sine" : "triangle", freq, isMelody ? 0.26 : 0.08, 0.008, 0.35, 0.35, 0.14);
+            if (isMelody) {
+              playPartial("sine", freq * 2, 0.075, 0.005, 0.18, 0.01, 0.08);
+            }
+            break;
+          }
+
+          case "celesta": {
+            // 2. 鋼片琴 (Celesta)：圓潤正弦基音＋純淨雙倍/四倍鐘片泛音
+            playPartial("sine", freq, isMelody ? 0.28 : 0.09, 0.012, 0.45, 0.4, 0.22);
+            if (isMelody) {
+              playPartial("sine", freq * 2, 0.09, 0.008, 0.22, 0.05, 0.12);
+              playPartial("sine", freq * 4, 0.025, 0.004, 0.09, 0.01, 0.06);
+            }
+            break;
+          }
+
+          case "organ": {
+            // 3. 教堂管風琴 (Church Organ)：多音栓八度疊加＋飽滿持續聖詩音色
+            const basePeak = isMelody ? 0.15 : 0.055;
+            playPartial("triangle", freq, basePeak, 0.03, 0, 0.92, 0.18, -3);
+            playPartial("sine", freq * 2, basePeak * 0.65, 0.035, 0, 0.9, 0.18, 3);
+            if (isMelody) {
+              playPartial("sine", freq * 0.5, basePeak * 0.55, 0.04, 0, 0.88, 0.18);
+              playPartial("sine", freq * 3, basePeak * 0.22, 0.04, 0, 0.85, 0.16);
+            }
+            break;
+          }
+
+          case "bells": {
+            // 4. 聖誕鐘琴 (Tubular Bells)：金屬非整數倍泛音比例，教堂大鐘共鳴
+            const peak = isMelody ? 0.24 : 0.075;
+            playPartial("sine", freq, peak, 0.006, 0.7, 0.25, 0.35);
+            if (isMelody) {
+              playPartial("sine", freq * 2.0, peak * 0.55, 0.005, 0.45, 0.1, 0.25);
+              playPartial("sine", freq * 2.756, peak * 0.32, 0.004, 0.25, 0.02, 0.15);
+              playPartial("sine", freq * 5.404, peak * 0.14, 0.003, 0.12, 0.01, 0.08);
+            }
+            break;
+          }
+
+          case "strings": {
+            // 5. 溫暖弦樂 (Warm Strings)：緩慢起音 (Slow Attack)＋雙聲部微失諧交響合奏
+            const peak = isMelody ? 0.14 : 0.055;
+            const attack = Math.min(0.16, durationSec * 0.35);
+            playPartial("sawtooth", freq, peak, attack, 0, 0.85, 0.25, -7, 1650);
+            playPartial("sawtooth", freq, peak, attack, 0, 0.85, 0.25, 7, 1650);
+            break;
+          }
+
+          case "epiano": {
+            // 6. 電鋼琴 (Rhodes Electric Piano)：溫暖基音＋經典鐘鈴音叉泛音
+            const peak = isMelody ? 0.25 : 0.085;
+            playPartial("sine", freq, peak, 0.01, 0.55, 0.38, 0.2);
+            playPartial("triangle", freq, peak * 0.35, 0.012, 0.3, 0.2, 0.15, 4, 1400);
+            if (isMelody) {
+              playPartial("sine", freq * 7, peak * 0.12, 0.004, 0.07, 0.01, 0.05);
+            }
+            break;
+          }
+
+          case "brass": {
+            // 7. 節慶銅管 (Festive Brass)：明亮低通濾波鋸齒波，慶典朝氣
+            const peak = isMelody ? 0.17 : 0.065;
+            playPartial("sawtooth", freq, peak, 0.035, 0.12, 0.78, 0.12, 0, isMelody ? 2400 : 1200);
+            if (isMelody) {
+              playPartial("triangle", freq, peak * 0.6, 0.03, 0.12, 0.75, 0.12);
+            }
+            break;
+          }
+
+          case "chiptune":
+          default: {
+            // 8. 復古 8-Bit：懷舊遊戲機方波主旋律＋三角波低音
+            playPartial(isMelody ? "square" : "triangle", freq, isMelody ? 0.12 : 0.11, 0.008, 0, 0.78, 0.05);
+            break;
+          }
         }
-
-        osc.frequency.setValueAtTime(freq, startTime);
-
-        const endTime = startTime + Math.max(0.06, durationSec);
-        gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(peakGain, startTime + attack);
-        gain.gain.setValueAtTime(peakGain * 0.78, Math.max(startTime + attack, endTime - release));
-        gain.gain.exponentialRampToValueAtTime(0.0001, endTime + 0.04);
-
-        osc.connect(gain);
-        gain.connect(this.masterGain);
-
-        osc.start(startTime);
-        osc.stop(endTime + 0.06);
       }
 
       _triggerSleighBell(startTime, level) {
@@ -1892,13 +2093,30 @@
     const volumeSlider = document.getElementById("volumeSlider");
     const volumeText = document.getElementById("volumeText");
     const toastBox = document.getElementById("toastBox");
+    const srLivePolite = document.getElementById("srLivePolite");
+    const srLiveAssertive = document.getElementById("srLiveAssertive");
+
+    // 螢幕報讀器語音播報函式（確保相同訊息連續觸發時 VoiceOver / TalkBack 也會重新朗讀）
+    let srToggleSpace = false;
+    function announceScreenReader(message, assertive = false) {
+      const target = assertive ? srLiveAssertive : srLivePolite;
+      if (!target) return;
+      srToggleSpace = !srToggleSpace;
+      target.textContent = "";
+      setTimeout(() => {
+        target.textContent = message + (srToggleSpace ? "\u00A0" : "");
+      }, 30);
+    }
 
     let toastTimeout = null;
-    function showToast(msg) {
+    function showToast(msg, speak = true, assertive = false) {
       toastBox.textContent = msg;
       toastBox.classList.add("show");
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toastBox.classList.remove("show"), 1800);
+      toastTimeout = setTimeout(() => toastBox.classList.remove("show"), 1900);
+      if (speak) {
+        announceScreenReader(msg, assertive);
+      }
     }
 
     // 三段字體大小切換與 localStorage 記憶
@@ -1909,7 +2127,9 @@
       document.documentElement.setAttribute("data-font-scale", chosen);
 
       fontBtns.forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.scale === chosen);
+        const isSelected = btn.dataset.scale === chosen;
+        btn.classList.toggle("active", isSelected);
+        btn.setAttribute("aria-checked", isSelected ? "true" : "false");
       });
 
       try {
@@ -1921,7 +2141,7 @@
 
       if (notify) {
         const labels = { normal: "標準字體", large: "大字體模式", xlarge: "特大字體模式" };
-        showToast(`已切換為：${labels[chosen]}`);
+        showToast(`已切換為：${labels[chosen]}`, true);
       }
     }
 
@@ -1954,32 +2174,43 @@
       SONGS.forEach((song, idx) => {
         const isCurrent = idx === synth.currentSongIndex;
         const totalBeats = song.melody.reduce((acc, item) => acc + item[1], 0);
-        const estSeconds = (totalBeats / (song.bpm * synth.speedRate)) * 60;
+        const estSeconds = Math.round((totalBeats / (song.bpm * synth.speedRate)) * 60);
+
+        const rowWrapper = document.createElement("div");
+        rowWrapper.setAttribute("role", "listitem");
 
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "song-item" + (isCurrent ? " active" : "");
-        btn.setAttribute("aria-label", `播放 ${song.titleZh}`);
+        btn.style.width = "100%";
+
+        // 為螢幕報讀器提供完整資訊（第幾首、歌名、播放狀態、長度）
+        const stateText = isCurrent ? (synth.isPlaying ? "，目前正在播放" : "，目前已選取") : "";
+        btn.setAttribute("aria-label", `第 ${idx + 1} 首，${song.titleZh}，${song.titleEn}，時長 ${estSeconds} 秒${stateText}`);
+        if (isCurrent) {
+          btn.setAttribute("aria-current", "true");
+        }
 
         btn.innerHTML = `
-          <div class="song-left">
+          <div class="song-left" aria-hidden="true">
             <div class="song-index">${idx + 1}</div>
             <div class="song-meta">
               <div class="song-name-zh">${song.titleZh}</div>
               <div class="song-name-en">${song.titleEn}</div>
             </div>
           </div>
-          <div class="song-right">
-            ${isCurrent && synth.isPlaying ? '<span class="playing-bars" aria-hidden="true"><span></span><span></span><span></span></span>' : ""}
+          <div class="song-right" aria-hidden="true">
+            ${isCurrent && synth.isPlaying ? '<span class="playing-bars"><span></span><span></span><span></span></span>' : ""}
             <span class="song-duration">${formatTime(estSeconds)}</span>
           </div>
         `;
 
         btn.addEventListener("click", () => {
-          selectSong(idx, true);
+          selectSong(idx, true, true);
         });
 
-        songListContainer.appendChild(btn);
+        rowWrapper.appendChild(btn);
+        songListContainer.appendChild(rowWrapper);
       });
 
       const activeItem = songListContainer.querySelector(".song-item.active");
@@ -1996,23 +2227,19 @@
       const effBpm = Math.round(synth.getEffectiveBpm());
       tempoBadge.textContent = `${effBpm} BPM · ${synth.speedRate.toFixed(1)}x`;
 
-      const toneNames = {
-        musicbox: "音色：音樂盒",
-        chiptune: "音色：復古 8-Bit",
-        warmchime: "音色：溫暖風琴"
-      };
-      toneBadge.textContent = toneNames[synth.tonePreset];
+      const inst = INSTRUMENT_INFO[synth.tonePreset] || INSTRUMENT_INFO.musicbox;
+      toneBadge.textContent = `樂器：${inst.name}`;
 
       if (synth.isPlaying) {
         iconPlay.style.display = "none";
         iconPause.style.display = "block";
-        btnPlayPause.setAttribute("aria-label", "暫停");
+        btnPlayPause.setAttribute("aria-label", `暫停播放，目前曲目：${song.titleZh}`);
         statusDot.classList.add("playing");
         statusText.textContent = "播放中";
       } else {
         iconPlay.style.display = "block";
         iconPause.style.display = "none";
-        btnPlayPause.setAttribute("aria-label", "播放");
+        btnPlayPause.setAttribute("aria-label", `開始播放，目前曲目：${song.titleZh}`);
         statusDot.classList.remove("playing");
         statusText.textContent = synth.currentBeat > 0 ? "已暫停" : "待機中";
       }
@@ -2031,50 +2258,64 @@
       progressFill.style.width = pct + "%";
       progressThumb.style.left = pct + "%";
       progressBarArea.setAttribute("aria-valuenow", Math.round(pct));
+      progressBarArea.setAttribute("aria-valuetext", `第 ${Math.floor(elapsed)} 秒，共 ${Math.floor(total)} 秒`);
     }
 
-    function selectSong(index, autoPlay = true) {
+    function selectSong(index, autoPlay = true, announce = false) {
       synth.pause();
       synth.loadSong(index, autoPlay);
+      const song = SONGS[synth.currentSongIndex];
       if (autoPlay) {
-        synth.play().then(() => updatePlayerUI());
+        synth.play().then(() => {
+          updatePlayerUI();
+          if (announce) {
+            showToast(`正在播放第 ${synth.currentSongIndex + 1} 首：${song.titleZh}`, true, true);
+          }
+        });
       } else {
         updatePlayerUI();
+        if (announce) {
+          showToast(`已選取第 ${synth.currentSongIndex + 1} 首：${song.titleZh}`, true, true);
+        }
       }
     }
 
     synth.onSongEnded = () => {
       const nextIdx = (synth.currentSongIndex + 1) % SONGS.length;
-      selectSong(nextIdx, true);
+      selectSong(nextIdx, true, true);
     };
 
     btnPlayPause.addEventListener("click", async () => {
+      const song = SONGS[synth.currentSongIndex];
       if (synth.isPlaying) {
         synth.pause();
+        updatePlayerUI();
+        announceScreenReader(`已暫停：${song.titleZh}`, true);
       } else {
         await synth.play();
+        updatePlayerUI();
+        announceScreenReader(`開始播放：${song.titleZh}`, true);
       }
-      updatePlayerUI();
     });
 
     btnPrev.addEventListener("click", () => {
       if (synth.getElapsedSeconds() > 3) {
         synth.seekToBeat(0);
         updateProgressUI();
-        showToast("已回到曲目開頭");
+        showToast("已回到曲目開頭", true, true);
       } else {
-        selectSong(synth.currentSongIndex - 1, synth.isPlaying);
+        selectSong(synth.currentSongIndex - 1, synth.isPlaying, true);
       }
     });
 
     btnNext.addEventListener("click", () => {
-      selectSong(synth.currentSongIndex + 1, synth.isPlaying);
+      selectSong(synth.currentSongIndex + 1, synth.isPlaying, true);
     });
 
     btnStop.addEventListener("click", () => {
       synth.stop();
       updatePlayerUI();
-      showToast("已停止並歸零");
+      showToast("已停止並歸零", true, true);
     });
 
     btnLoop.addEventListener("click", () => {
@@ -2082,12 +2323,16 @@
         synth.loopMode = "one";
         iconLoopAll.style.display = "none";
         iconLoopOne.style.display = "block";
-        showToast("已切換為：單曲循環");
+        btnLoop.setAttribute("aria-pressed", "true");
+        btnLoop.setAttribute("aria-label", "循環模式：目前為單曲循環，點擊切換為全部曲目循環");
+        showToast("已切換為：單曲循環", true, true);
       } else {
         synth.loopMode = "all";
         iconLoopAll.style.display = "block";
         iconLoopOne.style.display = "none";
-        showToast("已切換為：全部曲目循環");
+        btnLoop.setAttribute("aria-pressed", "false");
+        btnLoop.setAttribute("aria-label", "循環模式：目前為全部曲目循環，點擊切換為單曲循環");
+        showToast("已切換為：全部曲目循環", true, true);
       }
     });
 
@@ -2114,34 +2359,132 @@
       if (isSeeking) {
         isSeeking = false;
         progressBarArea.releasePointerCapture(e.pointerId);
+        announceScreenReader(`跳轉至第 ${Math.floor(synth.getElapsedSeconds())} 秒`, true);
       }
     });
 
+    // 進度條支援鍵盤左右方向鍵微調 5 秒
+    progressBarArea.addEventListener("keydown", (e) => {
+      const beatsPerSec = synth.getEffectiveBpm() / 60;
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        e.stopPropagation();
+        const deltaSec = e.key === "ArrowRight" ? 5 : -5;
+        synth.seekToBeat(synth.currentBeat + deltaSec * beatsPerSec);
+        updateProgressUI();
+        announceScreenReader(`第 ${Math.floor(synth.getElapsedSeconds())} 秒，共 ${Math.floor(synth.getTotalSeconds())} 秒`, true);
+      }
+    });
+
+    // 切換樂器音色輔助函式（供點擊與鍵盤 1-8 快捷鍵共用）
+    function switchInstrument(toneKey) {
+      const inst = INSTRUMENT_INFO[toneKey];
+      if (!inst) return;
+      document.querySelectorAll("#toneGroup .chip-btn").forEach(b => {
+        const isSelected = b.dataset.tone === toneKey;
+        b.classList.toggle("active", isSelected);
+        b.setAttribute("aria-checked", isSelected ? "true" : "false");
+      });
+      synth.setTone(toneKey);
+      updatePlayerUI();
+      showToast(`樂器切換為「${inst.name}」（${inst.desc}）`, true, true);
+    }
+
     document.querySelectorAll("#toneGroup .chip-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#toneGroup .chip-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        synth.setTone(btn.dataset.tone);
-        updatePlayerUI();
-        showToast(`音色已切換為「${btn.textContent}」`);
+        switchInstrument(btn.dataset.tone);
       });
     });
 
     document.querySelectorAll("#speedGroup .chip-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#speedGroup .chip-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#speedGroup .chip-btn").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-checked", "false");
+        });
         btn.classList.add("active");
+        btn.setAttribute("aria-checked", "true");
         const speed = parseFloat(btn.dataset.speed);
         synth.setSpeed(speed);
         updatePlayerUI();
-        showToast(`節拍速度調整為 ${speed.toFixed(1)}x`);
+        showToast(`節拍速度調整為 ${speed.toFixed(1)} 倍`, true, true);
       });
     });
 
+    function adjustVolume(newPercent, announce = false) {
+      const clamped = Math.max(0, Math.min(100, Math.round(newPercent)));
+      volumeSlider.value = clamped;
+      volumeText.textContent = clamped + "%";
+      volumeSlider.setAttribute("aria-valuetext", `音量百分之 ${clamped}`);
+      synth.setVolume(clamped / 100);
+      if (announce) {
+        showToast(`音量 ${clamped}%`, true, true);
+      }
+    }
+
     volumeSlider.addEventListener("input", () => {
-      const val = parseInt(volumeSlider.value, 10);
-      volumeText.textContent = val + "%";
-      synth.setVolume(val / 100);
+      adjustVolume(parseInt(volumeSlider.value, 10), false);
+    });
+
+    volumeSlider.addEventListener("change", () => {
+      announceScreenReader(`音量百分之 ${volumeSlider.value}`, true);
+    });
+
+    // 全域鍵盤快捷鍵支援（不干擾滑桿與原生按鈕操作）
+    let savedVolumeBeforeMute = 80;
+    const toneKeysOrder = ["musicbox", "celesta", "organ", "bells", "strings", "epiano", "brass", "chiptune"];
+
+    document.addEventListener("keydown", (e) => {
+      const activeTag = document.activeElement ? document.activeElement.tagName : "";
+      if (activeTag === "INPUT") return;
+
+      // 空白鍵：當焦點不在按鈕上時切換播放/暫停
+      if (e.code === "Space" && activeTag !== "BUTTON") {
+        e.preventDefault();
+        btnPlayPause.click();
+        return;
+      }
+
+      // 數字鍵 1~8：快速切換 8 種經典聖誕樂器
+      if (e.key >= "1" && e.key <= "8" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (toneKeysOrder[idx]) {
+          e.preventDefault();
+          switchInstrument(toneKeysOrder[idx]);
+        }
+        return;
+      }
+
+      // 左右方向鍵（焦點不在進度條或單選群組時）：上一首 / 下一首
+      if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && document.activeElement !== progressBarArea) {
+        const inRadioGroup = document.activeElement && document.activeElement.getAttribute("role") === "radio";
+        if (!inRadioGroup) {
+          e.preventDefault();
+          if (e.key === "ArrowLeft") btnPrev.click();
+          else btnNext.click();
+        }
+        return;
+      }
+
+      // 上下方向鍵：調整音量 ±10%
+      if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        e.preventDefault();
+        const currentVol = parseInt(volumeSlider.value, 10);
+        adjustVolume(currentVol + (e.key === "ArrowUp" ? 10 : -10), true);
+        return;
+      }
+
+      // M 鍵：靜音與恢復切換
+      if (e.key === "m" || e.key === "M") {
+        e.preventDefault();
+        const currentVol = parseInt(volumeSlider.value, 10);
+        if (currentVol > 0) {
+          savedVolumeBeforeMute = currentVol;
+          adjustVolume(0, true);
+        } else {
+          adjustVolume(savedVolumeBeforeMute || 80, true);
+        }
+      }
     });
 
     /**
