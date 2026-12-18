@@ -11,8 +11,8 @@
     :root {
       --bg-crimson: #29070c;
       --bg-pine: #091e15;
-      --bg-card: rgba(14, 36, 26, 0.92);
-      --bg-panel: rgba(24, 56, 42, 0.9);
+      --bg-card: rgba(14, 36, 26, 0.94);
+      --bg-panel: rgba(24, 56, 42, 0.92);
       --bg-elevated: rgba(36, 78, 59, 0.98);
       --accent-red: #dc3535;
       --accent-red-deep: #8f161c;
@@ -23,23 +23,16 @@
       --text-sub: #e4f2ea;
       --text-muted: #b4cec0;
       --border-gold: rgba(255, 217, 125, 0.42);
-      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.6);
-      --radius-xl: 20px;
-      --radius-lg: 15px;
-      --radius-md: 12px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.6);
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 11px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
     }
 
-    /* 三段根字級缩放，讓所有 rem 元件同步等比例放大 */
-    html[data-font-scale="normal"] {
-      font-size: 16px;
-    }
-    html[data-font-scale="large"] {
-      font-size: 19px;
-    }
-    html[data-font-scale="xlarge"] {
-      font-size: 22px;
-    }
+    html[data-font-scale="normal"] { font-size: 16px; }
+    html[data-font-scale="large"] { font-size: 18px; }
+    html[data-font-scale="xlarge"] { font-size: 20px; }
 
     * {
       box-sizing: border-box;
@@ -54,7 +47,6 @@
       box-shadow: 0 0 0 5px rgba(220, 53, 53, 0.75) !important;
     }
 
-    /* 螢幕報讀器專用隱藏文字 */
     .sr-only {
       position: absolute;
       width: 1px;
@@ -67,7 +59,6 @@
       border: 0;
     }
 
-    /* 跳至主要內容快速連結（鍵盤與報讀器友善） */
     .skip-link {
       position: fixed;
       top: -100px;
@@ -81,11 +72,9 @@
       text-decoration: none;
       transition: top 0.15s ease;
     }
-    .skip-link:focus {
-      top: 12px;
-    }
+    .skip-link:focus { top: 12px; }
 
-    /* 鎖定外層視窗為 100dvh，徹底消除整頁上下滑動跑掉主面板的問題 */
+    /* 外層鎖定為 100dvh 避免整頁亂滑 */
     html, body {
       margin: 0;
       padding: 0;
@@ -100,7 +89,6 @@
       font-family: var(--font-sans);
     }
 
-    /* 背景飄雪畫布 */
     #snowCanvas {
       position: fixed;
       inset: 0;
@@ -116,7 +104,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 20px;
+      height: 18px;
       pointer-events: none;
       z-index: 10;
       overflow: hidden;
@@ -127,7 +115,7 @@
       top: -8px;
       left: -2%;
       width: 104%;
-      height: 15px;
+      height: 14px;
       border-bottom: 1.5px solid rgba(255, 217, 125, 0.4);
       border-radius: 50%;
     }
@@ -136,12 +124,12 @@
       display: flex;
       justify-content: space-around;
       align-items: flex-start;
-      padding: 2px 8px 0;
+      padding: 2px 6px 0;
     }
 
     .bulb {
-      width: 8px;
-      height: 11px;
+      width: 7px;
+      height: 10px;
       border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
       position: relative;
       animation: bulbTwinkle 1.8s ease-in-out infinite alternate;
@@ -151,7 +139,7 @@
       content: "";
       position: absolute;
       top: -3px;
-      left: 2px;
+      left: 1.5px;
       width: 4px;
       height: 3px;
       background: #4b5563;
@@ -169,7 +157,7 @@
     }
 
     /* ==========================================================================
-       2. 主容器與平板直向 / 橫向鎖定排版
+       2. 主容器 Flexbox 鎖定排版（手機直向 + 平板/電腦雙欄）
        ========================================================================== */
     .app-shell {
       position: relative;
@@ -178,135 +166,130 @@
       width: 100%;
       height: 100dvh;
       margin: 0 auto;
-      padding: 16px 12px 10px;
+      padding: 14px 10px 8px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       overflow: hidden;
     }
 
-    /* 頂部標題與一鍵字體大小切換控制列 */
+    /* 頂部標題與控制列 */
     .top-bar {
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 8px 12px;
-      background: linear-gradient(90deg, rgba(130, 22, 30, 0.82), rgba(16, 46, 33, 0.92));
+      gap: 6px;
+      padding: 6px 10px;
+      background: linear-gradient(90deg, rgba(130, 22, 30, 0.85), rgba(16, 46, 33, 0.92));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1.5px solid var(--border-gold);
       border-radius: var(--radius-lg);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 7px;
     }
 
     .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       background: linear-gradient(135deg, var(--accent-red), var(--accent-red-deep));
       border: 1.5px solid var(--accent-gold);
       display: grid;
       place-items: center;
-      box-shadow: 0 3px 10px var(--accent-red-glow);
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
       color: var(--accent-gold);
       margin: 0;
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .top-controls-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-left: auto;
     }
 
-    /* 一鍵字體大小切換器 */
     .font-switcher {
       display: inline-flex;
       align-items: center;
-      background: rgba(9, 24, 17, 0.85);
+      background: rgba(9, 24, 17, 0.88);
       border: 1.5px solid var(--border-gold);
-      border-radius: 12px;
-      padding: 3px;
-      gap: 3px;
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
     }
 
     .font-btn {
-      min-height: 34px;
-      padding: 4px 10px;
+      min-height: 30px;
+      padding: 2px 8px;
       border: none;
-      border-radius: 9px;
+      border-radius: 7px;
       background: transparent;
       color: var(--text-sub);
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
       line-height: 1;
     }
 
-    .font-btn[data-scale="normal"] { font-size: 14px; }
-    .font-btn[data-scale="large"] { font-size: 16px; }
-    .font-btn[data-scale="xlarge"] { font-size: 18px; }
+    .font-btn[data-scale="normal"] { font-size: 13px; }
+    .font-btn[data-scale="large"] { font-size: 14.5px; }
+    .font-btn[data-scale="xlarge"] { font-size: 16px; }
 
     .font-btn.active {
       background: linear-gradient(135deg, var(--accent-red), #b5242b);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
+      gap: 5px;
+      padding: 4px 8px;
       border-radius: 999px;
-      background: rgba(9, 24, 17, 0.85);
+      background: rgba(9, 24, 17, 0.88);
       border: 1px solid var(--border-gold);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
     }
 
     .status-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--text-muted);
-      transition: background 0.3s, box-shadow 0.3s;
     }
 
     .status-dot.playing {
       background: #4ade80;
-      box-shadow: 0 0 10px #4ade80;
+      box-shadow: 0 0 8px #4ade80;
     }
 
-    /* 主內容雙區容器 */
+    /* 主內容區（手機直向 Flex 垂直排列；平板/電腦寬螢幕 Grid 雙欄） */
     .main-grid {
       flex: 1;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      overflow: hidden;
     }
 
-    /* 平板橫向或寬螢幕 (>= 860px) 左右雙欄並排 */
     @media (min-width: 860px) {
       .app-shell {
         padding: 18px 20px 14px;
@@ -314,7 +297,7 @@
       }
       .main-grid {
         display: grid;
-        grid-template-columns: 1.02fr 0.98fr;
+        grid-template-columns: 1.04fr 0.96fr;
         gap: 14px;
       }
     }
@@ -330,15 +313,14 @@
     }
 
     /* ==========================================================================
-       3. 固定不捲動的隨身聽主機面板（大字高對比 + 緊湊垂直比例）
+       3. 隨身聽主機面板（含手機直向「展開歌單 / 收合主控」模式）
        ========================================================================== */
     .player-panel {
       flex-shrink: 0;
-      padding: 10px 12px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       background:
         radial-gradient(circle at top right, rgba(220, 53, 53, 0.2), transparent 55%),
         var(--bg-card);
@@ -346,38 +328,32 @@
 
     @media (min-width: 860px) {
       .player-panel {
-        padding: 16px;
-        gap: 12px;
+        padding: 14px 16px;
+        gap: 10px;
         overflow-y: auto;
       }
     }
 
-    /* 聖誕舞台畫布（在直向小螢幕自動精簡高度，把空間留給大字歌單） */
+    /* 手機版「展開全螢幕歌單」時隱藏主控台，把空間 100% 留給歌單滑動選曲 */
+    .app-shell.playlist-expanded .player-panel {
+      display: none;
+    }
+
+    /* 舞台畫布（手機直向緊湊高度） */
     .visualizer-box {
       position: relative;
       width: 100%;
-      height: 76px;
+      height: 62px;
       border-radius: var(--radius-lg);
       background: radial-gradient(circle at 50% 35%, #255a42 0%, #0a1d14 92%);
       border: 1px solid rgba(255, 217, 125, 0.38);
       overflow: hidden;
-      box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.6);
       flex-shrink: 0;
     }
 
     @media (min-width: 860px) {
       .visualizer-box {
-        height: 150px;
-      }
-    }
-
-    /* 特大字模式在直向螢幕進一步精簡舞台高度，確保不擠壓歌單 */
-    html[data-font-scale="xlarge"] .visualizer-box {
-      height: 62px;
-    }
-    @media (min-width: 860px) {
-      html[data-font-scale="xlarge"] .visualizer-box {
-        height: 140px;
+        height: 148px;
       }
     }
 
@@ -387,81 +363,75 @@
       height: 100%;
     }
 
-    .visualizer-badge {
+    .visualizer-badge,
+    .bpm-badge {
       position: absolute;
-      top: 6px;
-      left: 8px;
-      padding: 2px 9px;
+      top: 5px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(9, 24, 17, 0.85);
-      border: 1px solid rgba(255, 217, 125, 0.35);
-      font-size: 0.72rem;
+      background: rgba(9, 24, 17, 0.88);
+      font-size: 0.68rem;
       font-weight: 700;
+    }
+
+    .visualizer-badge {
+      left: 7px;
+      border: 1px solid rgba(255, 217, 125, 0.38);
       color: var(--accent-gold);
     }
 
     .bpm-badge {
-      position: absolute;
-      top: 6px;
-      right: 8px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(9, 24, 17, 0.85);
+      right: 7px;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 0.72rem;
-      font-weight: 700;
       color: var(--text-main);
     }
 
-    /* 大字曲目標題區 */
+    /* 曲目標題區 */
     .track-header {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
     }
 
     .track-title-zh {
-      font-size: 1.32rem;
+      font-size: 1.15rem;
       font-weight: 800;
       margin: 0;
       color: #ffffff;
-      line-height: 1.25;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
-    }
-
-    .track-title-en {
-      font-size: 0.86rem;
-      color: var(--accent-gold);
-      margin: 0;
-      font-weight: 700;
       line-height: 1.2;
     }
 
-    /* 播放進度條（大字時間碼 + 大觸控熱區） */
+    .track-title-en {
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      margin: 0;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    /* 播放進度條 */
     .progress-section {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .time-label {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--text-main);
-      min-width: 2.8rem;
+      min-width: 2.5rem;
     }
 
-    .time-label.right {
-      text-align: right;
-    }
+    .time-label.right { text-align: right; }
 
     .progress-touch-area {
       position: relative;
       flex: 1;
-      height: 30px;
+      height: 24px;
       display: flex;
       align-items: center;
       cursor: pointer;
@@ -470,7 +440,7 @@
 
     .progress-track {
       width: 100%;
-      height: 9px;
+      height: 8px;
       background: rgba(255, 255, 255, 0.2);
       border-radius: 999px;
       overflow: hidden;
@@ -486,12 +456,12 @@
     .progress-thumb {
       position: absolute;
       left: 0%;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: var(--accent-gold);
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
       transform: translateX(-50%);
       pointer-events: none;
     }
@@ -501,13 +471,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn-control {
-      min-width: 46px;
-      min-height: 46px;
-      border-radius: 14px;
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 12px;
       border: 1.5px solid var(--border-gold);
       background: var(--bg-panel);
       color: #ffffff;
@@ -515,11 +485,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.2s ease;
-    }
-
-    .btn-control:active {
-      transform: scale(0.93);
     }
 
     .btn-control.active-mode {
@@ -529,42 +494,37 @@
     }
 
     .btn-play-main {
-      min-width: 60px;
-      min-height: 60px;
+      min-width: 50px;
+      min-height: 50px;
       border-radius: 50%;
       border: 2.5px solid var(--accent-gold);
       background: linear-gradient(145deg, #e53e3e, #9b1c22);
       color: #ffffff;
-      box-shadow: 0 6px 20px var(--accent-red-glow);
+      box-shadow: 0 5px 16px var(--accent-red-glow);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    .btn-play-main:active {
-      transform: scale(0.92);
     }
 
     @media (min-width: 860px) {
-      .btn-control { min-width: 54px; min-height: 54px; }
-      .btn-play-main { min-width: 72px; min-height: 72px; }
+      .btn-control { min-width: 52px; min-height: 52px; }
+      .btn-play-main { min-width: 68px; min-height: 68px; }
     }
 
-    /* 大字音色、速度與音量設定 */
+    /* 設定區：8 種樂器 4x2 緊湊網格、速度與音量 */
     .settings-compact {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      padding-top: 8px;
+      gap: 5px;
+      padding-top: 6px;
       border-top: 1px solid rgba(255, 217, 125, 0.22);
     }
 
     .setting-inline-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .setting-inline-row.top-align {
@@ -572,55 +532,44 @@
     }
 
     .setting-tag {
-      font-size: 0.84rem;
+      font-size: 0.76rem;
       color: var(--accent-gold);
-      min-width: 2.4rem;
+      min-width: 2.1rem;
       font-weight: 800;
       flex-shrink: 0;
       padding-top: 2px;
+    }
+
+    /* 8 種樂器永遠使用 4x2 緊湊網格，絕不在手機版拉成 4 排佔滿螢幕 */
+    .tone-grid-8 {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
     }
 
     .chip-group {
       flex: 1;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    /* 8 種經典聖誕樂器 4x2 高對比網格按鈕 */
-    .tone-grid-8 {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
       gap: 5px;
     }
 
-    @media (max-width: 420px) {
-      .tone-grid-8 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
     .chip-btn {
-      min-height: 36px;
-      padding: 4px 5px;
+      min-height: 30px;
+      padding: 3px 3px;
       border-radius: var(--radius-md);
       border: 1.5px solid rgba(255, 217, 125, 0.28);
       background: var(--bg-panel);
       color: #ffffff;
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      line-height: 1.15;
-      transition: all 0.15s ease;
-    }
-
-    .chip-btn:active {
-      transform: scale(0.96);
+      line-height: 1.1;
     }
 
     .chip-btn.active,
@@ -630,12 +579,11 @@
       color: var(--accent-gold);
     }
 
-    /* 鍵盤快捷鍵提示折疊列 */
+    /* 快捷鍵提示文字框：僅在桌面寬螢幕顯示，手機版隱藏釋放垂直空間 */
     .kbd-help-bar {
-      display: flex;
+      display: none;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
       font-size: 0.74rem;
       color: var(--text-sub);
       background: rgba(9, 24, 17, 0.55);
@@ -644,8 +592,10 @@
       padding: 4px 9px;
     }
 
-    .kbd-help-text {
-      line-height: 1.3;
+    @media (min-width: 860px) and (min-height: 760px) {
+      .kbd-help-bar {
+        display: flex;
+      }
     }
 
     /* 音量滑桿列 */
@@ -653,15 +603,15 @@
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 32px;
+      gap: 8px;
+      min-height: 26px;
     }
 
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       flex: 1;
-      height: 8px;
+      height: 7px;
       background: rgba(255, 255, 255, 0.22);
       border-radius: 999px;
       outline: none;
@@ -670,43 +620,42 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--accent-gold);
-      border: 3px solid #ffffff;
+      border: 2.5px solid #ffffff;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 
     input[type="range"]::-moz-range-thumb {
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--accent-gold);
-      border: 3px solid #ffffff;
+      border: 2.5px solid #ffffff;
       cursor: pointer;
     }
 
     .volume-val {
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       color: var(--accent-gold);
       font-variant-numeric: tabular-nums;
-      min-width: 2.6rem;
+      min-width: 2.4rem;
       text-align: right;
       font-weight: 800;
     }
 
     /* ==========================================================================
-       4. 寬敞雙層高可讀性歌單（大字中文歌名 + 清晰英文副標 + 大號圓形徽章）
+       4. 歌單面板（強制保留至少 180px 可視高度 + 順暢觸控捲動 + 一鍵展開/收合）
        ========================================================================== */
     .playlist-panel {
       flex: 1;
-      min-height: 0;
-      padding: 10px 12px;
+      min-height: 180px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       overflow: hidden;
     }
 
@@ -715,28 +664,58 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 6px;
+      gap: 8px;
+      padding-bottom: 5px;
       border-bottom: 1.5px solid rgba(255, 217, 125, 0.25);
     }
 
+    .playlist-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .playlist-title {
-      font-size: 1.02rem;
+      font-size: 0.94rem;
       font-weight: 800;
       margin: 0;
       color: var(--accent-gold);
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .playlist-count {
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: #ffffff;
       background: rgba(220, 53, 53, 0.45);
       border: 1px solid rgba(255, 217, 125, 0.4);
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
+    }
+
+    /* 大而明顯的「展開歌單 / 收合主控」按鈕（手機/窄螢幕顯示） */
+    .btn-expand-playlist {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent-gold);
+      background: linear-gradient(135deg, var(--accent-red), #9b1c22);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 860px) {
+      .btn-expand-playlist {
+        display: none;
+      }
     }
 
     .song-list {
@@ -744,71 +723,61 @@
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      overscroll-behavior: contain;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       padding-right: 3px;
+      padding-bottom: 12px;
     }
 
-    .song-list::-webkit-scrollbar {
-      width: 6px;
-    }
+    .song-list::-webkit-scrollbar { width: 6px; }
     .song-list::-webkit-scrollbar-thumb {
       background: rgba(255, 217, 125, 0.45);
       border-radius: 999px;
     }
 
-    /* 寬敞雙層高可讀性歌單項目 */
     .song-item {
-      min-height: 62px;
-      padding: 10px 12px;
+      min-height: 54px;
+      padding: 8px 10px;
       border-radius: var(--radius-lg);
       background: var(--bg-panel);
       border: 1.5px solid rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       text-align: left;
       color: #ffffff;
       flex-shrink: 0;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .song-item:active {
-      transform: scale(0.985);
-    }
-
-    .song-item:hover {
-      background: var(--bg-elevated);
+      width: 100%;
     }
 
     .song-item.active {
       background: linear-gradient(90deg, rgba(220, 53, 53, 0.46), rgba(255, 217, 125, 0.22));
       border-color: var(--accent-gold);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     .song-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
       flex: 1;
     }
 
-    /* 大號圓形曲目編號徽章 */
     .song-index {
-      width: 2.1rem;
-      height: 2.1rem;
+      width: 1.9rem;
+      height: 1.9rem;
       border-radius: 50%;
-      background: rgba(9, 24, 17, 0.85);
-      border: 1.5px solid rgba(255, 217, 125, 0.38);
+      background: rgba(9, 24, 17, 0.88);
+      border: 1.5px solid rgba(255, 217, 125, 0.4);
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       color: var(--accent-gold);
       flex-shrink: 0;
     }
@@ -817,64 +786,61 @@
       background: var(--accent-red);
       color: #ffffff;
       border-color: var(--accent-gold);
-      box-shadow: 0 0 10px var(--accent-red-glow);
     }
 
-    /* 雙層排版：上層大字中文歌名、下層清晰英文副標 */
     .song-meta {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       min-width: 0;
       flex: 1;
     }
 
     .song-name-zh {
-      font-size: 1.04rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: #ffffff;
-      line-height: 1.25;
-      word-break: keep-all;
-    }
-
-    .song-name-en {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-sub);
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .song-item.active .song-name-en {
-      color: var(--accent-gold);
+    .song-name-en {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+
+    .song-item.active .song-name-en { color: var(--accent-gold); }
 
     .song-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .song-duration {
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--text-sub);
       background: rgba(9, 24, 17, 0.55);
-      padding: 3px 8px;
-      border-radius: 8px;
+      padding: 2px 7px;
+      border-radius: 7px;
     }
 
-    /* 播放中跳動小音符 */
     .playing-bars {
       display: inline-flex;
       align-items: flex-end;
-      gap: 2.5px;
-      height: 16px;
-      width: 15px;
+      gap: 2px;
+      height: 14px;
+      width: 13px;
     }
 
     .playing-bars span {
@@ -884,36 +850,43 @@
       border-radius: 2px;
       animation: eqBounce 0.65s ease-in-out infinite alternate;
     }
-
     .playing-bars span:nth-child(2) { animation-delay: 0.2s; }
     .playing-bars span:nth-child(3) { animation-delay: 0.4s; }
 
     @keyframes eqBounce {
       0% { height: 4px; }
-      100% { height: 16px; }
+      100% { height: 14px; }
     }
 
-    /* 輕量提示氣泡 */
+    /* 較矮螢幕（手機直向）自動進一步壓縮主面板間距，確保歌單永遠清晰好滑 */
+    @media (max-width: 859px) and (max-height: 760px) {
+      .visualizer-box { height: 48px; }
+      .player-panel { padding: 6px 8px; gap: 4px; }
+      .btn-control { min-width: 36px; min-height: 36px; }
+      .btn-play-main { min-width: 44px; min-height: 44px; }
+      .chip-btn { min-height: 27px; font-size: 0.68rem; }
+      .playlist-panel { min-height: 180px; }
+    }
+
     .toast {
       position: fixed;
-      top: 72px;
+      top: 64px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       background: rgba(14, 36, 26, 0.98);
       border: 1.5px solid var(--accent-gold);
       color: #ffffff;
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 700;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 60;
       white-space: nowrap;
     }
-
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
@@ -921,29 +894,24 @@
   </style>
 </head>
 <body>
-  <!-- 無障礙快速跳轉連結 -->
   <a href="#mainPlayerPanel" class="skip-link">跳至隨身聽控制面板</a>
   <a href="#playlistPanel" class="skip-link" style="left: 190px;">跳至聖誕歌單</a>
 
-  <!-- 螢幕報讀器專用即時語音播報區域（VoiceOver / TalkBack） -->
   <div id="srLivePolite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="srLiveAssertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
 
-  <!-- 背景飄雪畫布（純裝飾，對報讀器隱藏） -->
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-  <!-- 頂部聖誕閃爍小燈串 -->
   <div class="fairy-lights-bar" aria-hidden="true">
     <div class="fairy-wire"></div>
     <div class="fairy-bulbs" id="fairyBulbsContainer"></div>
   </div>
 
-  <div class="app-shell">
-    <!-- 頂部品牌與一鍵字體大小切換控制列 -->
+  <div class="app-shell" id="appShell">
     <header class="top-bar">
       <div class="brand">
         <div class="brand-badge" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd97d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffd97d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
           </svg>
@@ -952,7 +920,6 @@
       </div>
 
       <div class="top-controls-right">
-        <!-- 三段字體大小即時切換 -->
         <div class="font-switcher" role="radiogroup" aria-label="字體大小設定">
           <button type="button" class="font-btn" role="radio" aria-checked="false" data-scale="normal" aria-label="標準字體">標準</button>
           <button type="button" class="font-btn active" role="radio" aria-checked="true" data-scale="large" aria-label="大字體模式">大字</button>
@@ -966,24 +933,19 @@
       </div>
     </header>
 
-    <!-- 主體雙區（上方/左側固定主控台 + 下方/右側獨立捲動大字歌單） -->
     <main class="main-grid">
-      <!-- 隨身聽主機面板（永遠固定在畫面上） -->
       <section id="mainPlayerPanel" class="card player-panel" aria-label="隨身聽主控台">
-        <!-- 聖誕樹、禮物與音頻光條舞台（對報讀器隱藏純視覺動畫，保留狀態標籤） -->
         <div class="visualizer-box">
           <canvas id="visualizerCanvas" aria-hidden="true"></canvas>
           <span class="visualizer-badge" id="toneBadge">樂器：音樂盒</span>
           <span class="bpm-badge" id="tempoBadge">132 BPM · 1.0x</span>
         </div>
 
-        <!-- 曲目名稱 -->
         <div class="track-header" aria-label="目前選取曲目">
           <h2 class="track-title-zh" id="currentTitleZh">鈴兒響叮噹</h2>
           <p class="track-title-en" id="currentTitleEn" lang="en">Jingle Bells</p>
         </div>
 
-        <!-- 播放進度條 -->
         <div class="progress-section">
           <span class="time-label" id="elapsedTime" aria-hidden="true">00:00</span>
           <div
@@ -1005,74 +967,53 @@
           <span class="time-label right" id="totalTime" aria-hidden="true">00:00</span>
         </div>
 
-        <!-- 主要播放控制按鈕 -->
         <div class="transport-controls" role="group" aria-label="播放控制按鈕">
-          <button
-            type="button"
-            class="btn-control active-mode"
-            id="btnLoop"
-            aria-label="循環模式：目前為全部曲目循環，點擊切換為單曲循環"
-            aria-pressed="false"
-          >
-            <svg id="iconLoopAll" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="17 1 21 5 17 9"></polyline>
-              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-              <polyline points="7 23 3 19 7 15"></polyline>
-              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          <button type="button" class="btn-control active-mode" id="btnLoop" aria-label="循環模式：全部曲目循環" aria-pressed="false">
+            <svg id="iconLoopAll" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
             </svg>
-            <svg id="iconLoopOne" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-              <polyline points="17 1 21 5 17 9"></polyline>
-              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-              <polyline points="7 23 3 19 7 15"></polyline>
-              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            <svg id="iconLoopOne" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
               <text x="10.2" y="14.5" font-size="7" font-weight="bold" fill="currentColor" stroke="none">1</text>
             </svg>
           </button>
 
           <button type="button" class="btn-control" id="btnPrev" aria-label="上一首曲目">
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="19 20 9 12 19 4 19 20"></polygon>
-              <line x1="5" y1="19" x2="5" y2="5"></line>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line>
             </svg>
           </button>
 
           <button type="button" class="btn-play-main" id="btnPlayPause" aria-label="開始播放，鈴兒響叮噹">
-            <svg id="iconPlay" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="6 4 20 12 6 20 6 4"></polygon>
-            </svg>
-            <svg id="iconPause" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
-              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-            </svg>
+            <svg id="iconPlay" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            <svg id="iconPause" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
           </button>
 
           <button type="button" class="btn-control" id="btnNext" aria-label="下一首曲目">
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="5 4 15 12 5 20 5 4"></polygon>
-              <line x1="19" y1="5" x2="19" y2="19"></line>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line>
             </svg>
           </button>
 
           <button type="button" class="btn-control" id="btnStop" aria-label="停止播放並回到曲目開頭">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="6" width="12" height="12" rx="2"></rect>
-            </svg>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
           </button>
         </div>
 
-        <!-- 大字設定區：8 種經典樂器 / 速度 / 音量 -->
         <div class="settings-compact">
           <div class="setting-inline-row top-align">
             <span class="setting-tag" id="labelToneGroup">樂器</span>
             <div class="tone-grid-8" id="toneGroup" role="radiogroup" aria-labelledby="labelToneGroup">
               <button type="button" class="chip-btn active" role="radio" aria-checked="true" data-tone="musicbox" aria-label="樂器 1：音樂盒">音樂盒</button>
               <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="celesta" aria-label="樂器 2：鋼片琴">鋼片琴</button>
-              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="organ" aria-label="樂器 3：教堂管風琴">教堂管風琴</button>
-              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="bells" aria-label="樂器 4：聖誕鐘琴">聖誕鐘琴</button>
-              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="strings" aria-label="樂器 5：溫暖弦樂">溫暖弦樂</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="organ" aria-label="樂器 3：教堂管風琴">管風琴</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="bells" aria-label="樂器 4：聖誕鐘琴">鐘琴</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="strings" aria-label="樂器 5：溫暖弦樂">弦樂</button>
               <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="epiano" aria-label="樂器 6：電鋼琴">電鋼琴</button>
-              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="brass" aria-label="樂器 7：節慶銅管">節慶銅管</button>
-              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="chiptune" aria-label="樂器 8：復古 8-Bit">復古 8-Bit</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="brass" aria-label="樂器 7：節慶銅管">銅管</button>
+              <button type="button" class="chip-btn" role="radio" aria-checked="false" data-tone="chiptune" aria-label="樂器 8：復古 8-Bit">8-Bit</button>
             </div>
           </div>
 
@@ -1088,62 +1029,54 @@
           <div class="setting-inline-row">
             <span class="setting-tag" id="labelVolume">音量</span>
             <div class="volume-inline">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd97d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffd97d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
               </svg>
-              <input
-                type="range"
-                id="volumeSlider"
-                min="0"
-                max="100"
-                value="80"
-                aria-labelledby="labelVolume"
-                aria-valuetext="音量百分之 80"
-              />
+              <input type="range" id="volumeSlider" min="0" max="100" value="80" aria-labelledby="labelVolume" aria-valuetext="音量百分之 80" />
               <span class="volume-val" id="volumeText" aria-hidden="true">80%</span>
             </div>
           </div>
 
-          <!-- 外接鍵盤與報讀器操作小提示 -->
           <div class="kbd-help-bar" aria-label="鍵盤快捷鍵提示">
-            <span class="kbd-help-text">⌨️ 快捷鍵：空白鍵 播放/暫停 · ←/→ 切歌 · ↑/↓ 音量 · 1~8 切換樂器</span>
+            <span>⌨️ 快捷鍵：空白鍵 播放/暫停 · ←/→ 切歌 · ↑/↓ 音量 · 1~8 切換樂器 · M 靜音</span>
           </div>
         </div>
       </section>
 
-      <!-- 獨立捲動播放清單（寬敞雙層大字列表，共 15 首） -->
       <section id="playlistPanel" class="card playlist-panel" aria-label="精選聖誕歌單，共 15 首">
         <div class="playlist-header">
-          <h2 class="playlist-title">
-            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18V5l12-2v13"></path>
-              <circle cx="6" cy="18" r="3"></circle>
-              <circle cx="18" cy="16" r="3"></circle>
-            </svg>
-            精選聖誕歌單
-          </h2>
-          <span class="playlist-count" id="playlistCountBadge">共 15 首</span>
+          <div class="playlist-title-wrap">
+            <h2 class="playlist-title">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>
+              </svg>
+              精選聖誕歌單
+            </h2>
+            <span class="playlist-count" id="playlistCountBadge">共 15 首</span>
+          </div>
+
+          <!-- 手機版一鍵展開全螢幕歌單 / 收合回主控台 -->
+          <button
+            type="button"
+            class="btn-expand-playlist"
+            id="btnExpandPlaylist"
+            aria-expanded="false"
+            aria-controls="playlistPanel"
+            aria-label="展開全螢幕歌單以方便滑動選曲"
+          >
+            <span id="expandBtnText">展開歌單 ▲</span>
+          </button>
         </div>
 
-        <div class="song-list" id="songListContainer" role="list" aria-label="聖誕歌曲列表">
-          <!-- 由 JavaScript 動態產生 15 首寬敞大字曲目列 -->
-        </div>
+        <div class="song-list" id="songListContainer" role="list" aria-label="聖誕歌曲列表"></div>
       </section>
     </main>
   </div>
 
-  <!-- 視覺提示氣泡（純視覺，語音改由專屬 aria-live 區播報避免重複唸兩次） -->
   <div class="toast" id="toastBox" aria-hidden="true"></div>
 
   <script>
-    /**
-     * ============================================================================
-     * 聖誕歌曲隨身聽 · 15 首經典聖誕曲目庫與 8 種樂器合成引擎（無障礙大字版）
-     * ============================================================================
-     */
-
-    // 8 種經典聖誕樂器名稱與描述對照表
     const INSTRUMENT_INFO = {
       musicbox: { name: "音樂盒", desc: "清脆八音盒泛音" },
       celesta: { name: "鋼片琴", desc: "胡桃鉗般晶瑩夢幻鐘片" },
@@ -1155,7 +1088,6 @@
       chiptune: { name: "復古 8-Bit", desc: "懷舊遊戲機電子音色" }
     };
 
-    // 產生頂部 22 顆閃爍聖誕小燈泡
     (() => {
       const container = document.getElementById("fairyBulbsContainer");
       const colors = ["red", "gold", "green", "warm"];
@@ -1166,7 +1098,6 @@
       }
     })();
 
-    // 1. 音名轉頻率對照表（標準 A4 = 440Hz）
     const NOTE_FREQ = (() => {
       const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
       const map = { REST: 0 };
@@ -1176,538 +1107,69 @@
           map[names[i] + octave] = 440 * Math.pow(2, (midi - 69) / 12);
         }
       }
-      map["Bb2"] = map["A#2"];
-      map["Bb3"] = map["A#3"];
-      map["Bb4"] = map["A#4"];
-      map["Bb5"] = map["A#5"];
-      map["Eb3"] = map["D#3"];
-      map["Eb4"] = map["D#4"];
-      map["Eb5"] = map["D#5"];
-      map["Ab3"] = map["G#3"];
-      map["Ab4"] = map["G#4"];
+      map["Bb2"] = map["A#2"]; map["Bb3"] = map["A#3"]; map["Bb4"] = map["A#4"]; map["Bb5"] = map["A#5"];
+      map["Eb3"] = map["D#3"]; map["Eb4"] = map["D#4"]; map["Eb5"] = map["D#5"];
+      map["Ab3"] = map["G#3"]; map["Ab4"] = map["G#4"];
       return map;
     })();
 
-    /**
-     * 2. 15 首經典聖誕曲目樂譜資料庫（完整主旋律 + 和弦伴奏 + 雪橇鈴節奏）
-     */
     const SONGS = [
-      {
-        id: "jingle-bells",
-        titleZh: "鈴兒響叮噹",
-        titleEn: "Jingle Bells",
-        bpm: 132,
-        sleighBell: true,
-        melody: [
-          ["E4", 1], ["E4", 1], ["E4", 2],
-          ["E4", 1], ["E4", 1], ["E4", 2],
-          ["E4", 1], ["G4", 1], ["C4", 1.5], ["D4", 0.5],
-          ["E4", 4],
-          ["F4", 1], ["F4", 1], ["F4", 1.5], ["F4", 0.5],
-          ["F4", 1], ["E4", 1], ["E4", 1], ["E4", 0.5], ["E4", 0.5],
-          ["E4", 1], ["D4", 1], ["D4", 1], ["E4", 1],
-          ["D4", 2], ["G4", 2],
-          ["E4", 1], ["E4", 1], ["E4", 2],
-          ["E4", 1], ["E4", 1], ["E4", 2],
-          ["E4", 1], ["G4", 1], ["C4", 1.5], ["D4", 0.5],
-          ["E4", 4],
-          ["F4", 1], ["F4", 1], ["F4", 1.5], ["F4", 0.5],
-          ["F4", 1], ["E4", 1], ["E4", 1], ["E4", 0.5], ["E4", 0.5],
-          ["G4", 1], ["G4", 1], ["F4", 1], ["D4", 1],
-          ["C4", 4]
-        ],
-        harmony: [
-          [["C3", "G3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4],
-          [["F3", "C4"], 4], [["C3", "G3"], 4], [["D3", "A3"], 4], [["G2", "D3"], 4],
-          [["C3", "G3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4],
-          [["F3", "C4"], 4], [["C3", "G3"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4]
-        ]
-      },
-      {
-        id: "we-wish-you",
-        titleZh: "祝你聖誕快樂",
-        titleEn: "We Wish You a Merry Christmas",
-        bpm: 136,
-        sleighBell: true,
-        melody: [
-          ["D4", 1],
-          ["G4", 1], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F#4", 0.5],
-          ["E4", 1], ["E4", 1], ["E4", 1],
-          ["A4", 1], ["A4", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 0.5],
-          ["F#4", 1], ["D4", 1], ["D4", 1],
-          ["B4", 1], ["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5],
-          ["G4", 1], ["E4", 1], ["D4", 0.5], ["D4", 0.5],
-          ["E4", 1], ["A4", 1], ["F#4", 1],
-          ["G4", 2], ["D4", 1],
-          ["G4", 1], ["G4", 1], ["G4", 1],
-          ["F#4", 2], ["F#4", 1],
-          ["G4", 1], ["F#4", 1], ["E4", 1],
-          ["D4", 2], ["A4", 1],
-          ["B4", 1], ["A4", 1], ["G4", 1],
-          ["D5", 1], ["D4", 1], ["D4", 0.5], ["D4", 0.5],
-          ["E4", 1], ["A4", 1], ["F#4", 1],
-          ["G4", 3]
-        ],
-        harmony: [
-          [["D3"], 1],
-          [["G2", "D3"], 3], [["C3", "G3"], 3], [["A2", "E3"], 3], [["D3", "A3"], 3],
-          [["B2", "F#3"], 3], [["E3", "B3"], 3], [["C3", "G3"], 2], [["D3", "A3"], 1], [["G2", "D3"], 3],
-          [["G2", "D3"], 3], [["D3", "A3"], 3], [["E3", "B3"], 3], [["D3", "A3"], 3],
-          [["G2", "D3"], 3], [["D3", "A3"], 3], [["C3", "G3"], 2], [["D3", "A3"], 1], [["G2", "D3"], 3]
-        ]
-      },
-      {
-        id: "silent-night",
-        titleZh: "平安夜",
-        titleEn: "Silent Night",
-        bpm: 84,
-        sleighBell: false,
-        melody: [
-          ["G4", 1.5], ["A4", 0.5], ["G4", 1], ["E4", 3],
-          ["G4", 1.5], ["A4", 0.5], ["G4", 1], ["E4", 3],
-          ["D5", 2], ["D5", 1], ["B4", 3],
-          ["C5", 2], ["C5", 1], ["G4", 3],
-          ["A4", 2], ["A4", 1], ["C5", 1.5], ["B4", 0.5], ["A4", 1],
-          ["G4", 1.5], ["A4", 0.5], ["G4", 1], ["E4", 3],
-          ["A4", 2], ["A4", 1], ["C5", 1.5], ["B4", 0.5], ["A4", 1],
-          ["G4", 1.5], ["A4", 0.5], ["G4", 1], ["E4", 3],
-          ["D5", 2], ["D5", 1], ["F5", 1.5], ["D5", 0.5], ["B4", 1],
-          ["C5", 3], ["E5", 3],
-          ["C5", 1.5], ["G4", 0.5], ["E4", 1], ["G4", 1.5], ["F4", 0.5], ["D4", 1],
-          ["C4", 4]
-        ],
-        harmony: [
-          [["C3", "G3"], 3], [["C3", "G3"], 3], [["C3", "G3"], 3], [["C3", "G3"], 3],
-          [["G2", "D3"], 3], [["G2", "D3"], 3], [["C3", "G3"], 3], [["C3", "G3"], 3],
-          [["F3", "C4"], 3], [["F3", "C4"], 3], [["C3", "G3"], 3], [["C3", "G3"], 3],
-          [["F3", "C4"], 3], [["F3", "C4"], 3], [["C3", "G3"], 3], [["C3", "G3"], 3],
-          [["G2", "D3"], 3], [["G2", "D3"], 3], [["C3", "G3"], 3], [["C3", "G3"], 3],
-          [["C3", "G3"], 3], [["G2", "D3"], 3], [["C3", "G3"], 4]
-        ]
-      },
-      {
-        id: "deck-the-halls",
-        titleZh: "裝飾大廳",
-        titleEn: "Deck the Halls",
-        bpm: 128,
-        sleighBell: true,
-        melody: [
-          ["C5", 1.5], ["Bb4", 0.5], ["A4", 1], ["G4", 1],
-          ["F4", 1], ["G4", 1], ["A4", 1], ["F4", 1],
-          ["G4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["G4", 0.5], ["A4", 1.5], ["G4", 0.5],
-          ["F4", 1], ["E4", 1], ["F4", 2],
-          ["C5", 1.5], ["Bb4", 0.5], ["A4", 1], ["G4", 1],
-          ["F4", 1], ["G4", 1], ["A4", 1], ["F4", 1],
-          ["G4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["G4", 0.5], ["A4", 1.5], ["G4", 0.5],
-          ["F4", 1], ["E4", 1], ["F4", 2],
-          ["G4", 1.5], ["A4", 0.5], ["Bb4", 1], ["G4", 1],
-          ["A4", 1.5], ["Bb4", 0.5], ["C5", 1], ["G4", 1],
-          ["A4", 0.5], ["B4", 0.5], ["C5", 1], ["D5", 0.5], ["E5", 0.5], ["F5", 1],
-          ["E5", 1], ["D5", 1], ["C5", 2],
-          ["C5", 1.5], ["Bb4", 0.5], ["A4", 1], ["G4", 1],
-          ["F4", 1], ["G4", 1], ["A4", 1], ["F4", 1],
-          ["D5", 0.5], ["D5", 0.5], ["D5", 0.5], ["D5", 0.5], ["C5", 1.5], ["Bb4", 0.5],
-          ["A4", 1], ["G4", 1], ["F4", 2]
-        ],
-        harmony: [
-          [["F3", "C4"], 4], [["F3", "C4"], 4], [["C3", "G3"], 4], [["F3", "C4"], 4],
-          [["F3", "C4"], 4], [["F3", "C4"], 4], [["C3", "G3"], 4], [["F3", "C4"], 4],
-          [["C3", "G3"], 4], [["F3", "C4"], 4], [["F3", "C4"], 2], [["G3", "D4"], 2], [["C3", "G3"], 4],
-          [["F3", "C4"], 4], [["F3", "C4"], 4], [["Bb2", "F3"], 2], [["C3", "G3"], 2], [["F3", "C4"], 4]
-        ]
-      },
-      {
-        id: "joy-to-the-world",
-        titleZh: "普世歡騰",
-        titleEn: "Joy to the World",
-        bpm: 118,
-        sleighBell: true,
-        melody: [
-          ["D5", 2], ["C#5", 1.5], ["B4", 0.5],
-          ["A4", 3], ["G4", 1],
-          ["F#4", 2], ["E4", 2],
-          ["D4", 3], ["A4", 1],
-          ["B4", 3], ["B4", 1],
-          ["C#5", 3], ["C#5", 1],
-          ["D5", 3], ["D5", 1],
-          ["D5", 1], ["C#5", 1], ["B4", 1], ["A4", 1],
-          ["A4", 1.5], ["G4", 0.5], ["F#4", 1], ["D5", 1],
-          ["D5", 1], ["C#5", 1], ["B4", 1], ["A4", 1],
-          ["A4", 1.5], ["G4", 0.5], ["F#4", 1], ["F#4", 1],
-          ["F#4", 1], ["F#4", 1], ["F#4", 1], ["F#4", 0.5], ["G4", 0.5],
-          ["A4", 3], ["G4", 0.5], ["F#4", 0.5],
-          ["E4", 1], ["E4", 1], ["E4", 1], ["E4", 0.5], ["F#4", 0.5],
-          ["G4", 3], ["F#4", 0.5], ["E4", 0.5],
-          ["D4", 1], ["D5", 2], ["B4", 1],
-          ["A4", 1.5], ["G4", 0.5], ["F#4", 1], ["G4", 1],
-          ["F#4", 2], ["E4", 2],
-          ["D4", 4]
-        ],
-        harmony: [
-          [["D3", "A3"], 4], [["D3", "A3"], 4], [["A2", "E3"], 4], [["D3", "A3"], 4],
-          [["G2", "D3"], 4], [["A2", "E3"], 4], [["D3", "A3"], 4],
-          [["D3", "A3"], 4], [["D3", "A3"], 4], [["D3", "A3"], 4], [["D3", "A3"], 4],
-          [["D3", "A3"], 4], [["D3", "A3"], 4], [["A2", "E3"], 4], [["A2", "E3"], 4],
-          [["D3", "A3"], 4], [["D3", "A3"], 4], [["A2", "E3"], 4], [["D3", "A3"], 4]
-        ]
-      },
-      {
-        id: "o-christmas-tree",
-        titleZh: "聖誕樹",
-        titleEn: "O Christmas Tree (O Tannenbaum)",
-        bpm: 102,
-        sleighBell: false,
-        melody: [
-          ["C4", 1],
-          ["F4", 1.5], ["F4", 0.5], ["F4", 1],
-          ["G4", 1], ["A4", 1.5], ["A4", 0.5],
-          ["A4", 1.5], ["A4", 0.5], ["G4", 0.5], ["A4", 0.5],
-          ["Bb4", 1], ["E4", 1], ["G4", 1],
-          ["F4", 2], ["C5", 1],
-          ["C5", 0.5], ["A4", 0.5], ["D5", 1.5], ["C5", 0.5],
-          ["C5", 0.5], ["Bb4", 0.5], ["Bb4", 1.5], ["Bb4", 1],
-          ["Bb4", 0.5], ["G4", 0.5], ["C5", 1.5], ["Bb4", 0.5],
-          ["Bb4", 0.5], ["A4", 0.5], ["A4", 1.5], ["C4", 1],
-          ["F4", 1.5], ["F4", 0.5], ["F4", 1],
-          ["G4", 1], ["A4", 1.5], ["A4", 0.5],
-          ["A4", 1.5], ["A4", 0.5], ["G4", 0.5], ["A4", 0.5],
-          ["Bb4", 1], ["E4", 1], ["G4", 1],
-          ["F4", 3]
-        ],
-        harmony: [
-          [["C3"], 1],
-          [["F3", "C4"], 3], [["F3", "C4"], 3], [["F3", "C4"], 3],
-          [["C3", "G3"], 3], [["F3", "C4"], 3],
-          [["F3", "C4"], 3], [["Bb2", "F3"], 3],
-          [["C3", "G3"], 3], [["F3", "C4"], 3],
-          [["F3", "C4"], 3], [["F3", "C4"], 3], [["F3", "C4"], 3],
-          [["C3", "G3"], 3], [["F3", "C4"], 3]
-        ]
-      },
-      {
-        id: "hark-the-herald",
-        titleZh: "聽啊！天使高聲唱",
-        titleEn: "Hark! The Herald Angels Sing",
-        bpm: 116,
-        sleighBell: false,
-        melody: [
-          ["C4", 1], ["F4", 1], ["F4", 1.5], ["E4", 0.5],
-          ["F4", 1], ["A4", 1], ["A4", 1], ["G4", 1],
-          ["C5", 1], ["C5", 1], ["C5", 1.5], ["Bb4", 0.5],
-          ["A4", 1], ["G4", 1], ["A4", 2],
-          ["C4", 1], ["F4", 1], ["F4", 1.5], ["E4", 0.5],
-          ["F4", 1], ["A4", 1], ["A4", 1], ["G4", 1],
-          ["C5", 1], ["G4", 1], ["G4", 1.5], ["E4", 0.5],
-          ["E4", 1], ["D4", 1], ["C4", 2],
-          ["C5", 1], ["C5", 1], ["C5", 1], ["F4", 1],
-          ["Bb4", 1], ["A4", 1], ["A4", 1], ["G4", 1],
-          ["C5", 1], ["C5", 1], ["C5", 1], ["F4", 1],
-          ["Bb4", 1], ["A4", 1], ["A4", 1], ["G4", 1],
-          ["D5", 1], ["D5", 1], ["D5", 1], ["C5", 1],
-          ["Bb4", 1], ["A4", 1], ["Bb4", 2],
-          ["G4", 1], ["A4", 0.5], ["Bb4", 0.5], ["C5", 1.5], ["F4", 0.5],
-          ["F4", 1], ["G4", 1], ["F4", 2]
-        ],
-        harmony: [
-          [["F3", "C4"], 4], [["F3", "C4"], 2], [["C3", "G3"], 2],
-          [["F3", "C4"], 4], [["C3", "G3"], 2], [["F3", "C4"], 2],
-          [["F3", "C4"], 4], [["F3", "C4"], 2], [["C3", "G3"], 2],
-          [["C3", "G3"], 2], [["G3", "D4"], 2], [["C3", "G3"], 4],
-          [["F3", "C4"], 4], [["Bb2", "F3"], 2], [["C3", "G3"], 2],
-          [["F3", "C4"], 4], [["Bb2", "F3"], 2], [["C3", "G3"], 2],
-          [["Bb2", "F3"], 4], [["F3", "C4"], 2], [["Bb2", "F3"], 2],
-          [["C3", "G3"], 2], [["F3", "C4"], 2], [["C3", "G3"], 2], [["F3", "C4"], 2]
-        ]
-      },
-      {
-        id: "o-come-all-ye-faithful",
-        titleZh: "齊來崇拜",
-        titleEn: "O Come, All Ye Faithful",
-        bpm: 108,
-        sleighBell: false,
-        melody: [
-          ["G4", 1],
-          ["G4", 2], ["D4", 1], ["G4", 1],
-          ["A4", 2], ["D4", 2],
-          ["B4", 1], ["A4", 1], ["B4", 1], ["C5", 1],
-          ["B4", 2], ["A4", 1], ["G4", 1],
-          ["G4", 2], ["F#4", 1], ["E4", 1],
-          ["F#4", 1], ["G4", 1], ["A4", 1], ["B4", 1],
-          ["F#4", 2], ["E4", 1.5], ["D4", 0.5],
-          ["D4", 3], ["REST", 1],
-          ["D5", 2], ["C5", 1], ["B4", 1],
-          ["C5", 2], ["B4", 2],
-          ["A4", 1], ["B4", 1], ["G4", 1], ["A4", 1],
-          ["F#4", 1.5], ["E4", 0.5], ["D4", 1], ["G4", 1],
-          ["G4", 1], ["F#4", 1], ["G4", 1], ["A4", 1],
-          ["G4", 2], ["D4", 1], ["B4", 1],
-          ["B4", 1], ["A4", 1], ["B4", 1], ["C5", 1],
-          ["B4", 2], ["A4", 1], ["B4", 1],
-          ["C5", 1], ["B4", 1], ["A4", 1], ["G4", 1],
-          ["F#4", 2], ["G4", 1], ["C5", 1],
-          ["B4", 2], ["A4", 1.5], ["G4", 0.5],
-          ["G4", 4]
-        ],
-        harmony: [
-          [["G2"], 1],
-          [["G2", "D3"], 4], [["D3", "A3"], 4], [["G2", "D3"], 4], [["G2", "D3"], 2], [["D3", "A3"], 2],
-          [["E3", "B3"], 4], [["D3", "A3"], 4], [["A2", "E3"], 4], [["D3", "A3"], 4],
-          [["G2", "D3"], 4], [["C3", "G3"], 2], [["G2", "D3"], 2], [["D3", "A3"], 4], [["D3", "A3"], 4],
-          [["G2", "D3"], 4], [["G2", "D3"], 4], [["G2", "D3"], 4], [["G2", "D3"], 4],
-          [["C3", "G3"], 4], [["D3", "A3"], 4], [["D3", "A3"], 4], [["G2", "D3"], 4]
-        ]
-      },
-      {
-        id: "the-first-noel",
-        titleZh: "第一個聖誕節",
-        titleEn: "The First Noel",
-        bpm: 100,
-        sleighBell: false,
-        melody: [
-          ["F#4", 0.5], ["E4", 0.5],
-          ["D4", 1.5], ["E4", 0.5], ["F#4", 0.5], ["G4", 0.5],
-          ["A4", 2], ["B4", 0.5], ["C#5", 0.5],
-          ["D5", 1], ["C#5", 1], ["B4", 1],
-          ["A4", 2], ["B4", 0.5], ["C#5", 0.5],
-          ["D5", 1], ["C#5", 1], ["B4", 1],
-          ["A4", 1], ["B4", 1], ["C#5", 1],
-          ["D5", 1], ["A4", 1], ["G4", 1],
-          ["F#4", 2], ["F#4", 0.5], ["E4", 0.5],
-          ["D4", 1.5], ["E4", 0.5], ["F#4", 0.5], ["G4", 0.5],
-          ["A4", 2], ["B4", 0.5], ["C#5", 0.5],
-          ["D5", 1], ["C#5", 1], ["B4", 1],
-          ["A4", 2], ["D5", 0.5], ["C#5", 0.5],
-          ["B4", 2], ["B4", 1],
-          ["A4", 3],
-          ["D5", 1], ["C#5", 1], ["B4", 1],
-          ["A4", 1], ["B4", 1], ["C#5", 1],
-          ["D5", 1], ["A4", 1], ["G4", 1],
-          ["F#4", 3]
-        ],
-        harmony: [
-          [["D3"], 1],
-          [["D3", "A3"], 3], [["D3", "A3"], 3], [["G2", "D3"], 3], [["D3", "A3"], 3],
-          [["G2", "D3"], 3], [["D3", "A3"], 3], [["A2", "E3"], 3], [["D3", "A3"], 3],
-          [["D3", "A3"], 3], [["D3", "A3"], 3], [["G2", "D3"], 3], [["D3", "A3"], 3],
-          [["G2", "D3"], 3], [["A2", "E3"], 3], [["G2", "D3"], 3], [["D3", "A3"], 3],
-          [["A2", "E3"], 3], [["D3", "A3"], 3]
-        ]
-      },
-      {
-        id: "rudolph",
-        titleZh: "紅鼻子馴鹿魯道夫",
-        titleEn: "Rudolph the Red-Nosed Reindeer",
-        bpm: 138,
-        sleighBell: true,
-        melody: [
-          ["G4", 0.5], ["A4", 1], ["G4", 0.5], ["E4", 1], ["C5", 1],
-          ["A4", 1], ["G4", 3],
-          ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 1], ["C5", 1],
-          ["B4", 4],
-          ["F4", 0.5], ["G4", 1], ["F4", 0.5], ["D4", 1], ["B4", 1],
-          ["A4", 1], ["G4", 3],
-          ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 1], ["A4", 1],
-          ["E4", 4],
-          ["G4", 0.5], ["A4", 1], ["G4", 0.5], ["E4", 1], ["C5", 1],
-          ["A4", 1], ["G4", 3],
-          ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 1], ["C5", 1],
-          ["B4", 4],
-          ["F4", 0.5], ["G4", 1], ["F4", 0.5], ["D4", 1], ["B4", 1],
-          ["A4", 1], ["G4", 3],
-          ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 1], ["D5", 1],
-          ["C5", 4]
-        ],
-        harmony: [
-          [["C3", "G3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4], [["G2", "D3"], 4],
-          [["G2", "D3"], 4], [["G2", "D3"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4],
-          [["C3", "G3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4], [["G2", "D3"], 4],
-          [["G2", "D3"], 4], [["G2", "D3"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4]
-        ]
-      },
-      {
-        id: "santa-claus-is-coming",
-        titleZh: "聖誕老人進城來",
-        titleEn: "Santa Claus Is Comin' to Town",
-        bpm: 136,
-        sleighBell: true,
-        melody: [
-          ["G4", 1],
-          ["E4", 0.5], ["F4", 0.5], ["G4", 1], ["G4", 1.5], ["G4", 0.5],
-          ["A4", 0.5], ["B4", 0.5], ["C5", 1], ["C5", 2],
-          ["E4", 0.5], ["F4", 0.5], ["G4", 1], ["G4", 1], ["G4", 1],
-          ["A4", 0.5], ["G4", 0.5], ["F4", 1], ["F4", 2],
-          ["E4", 1], ["G4", 1], ["C4", 1], ["E4", 1],
-          ["D4", 1], ["F4", 2], ["B3", 1],
-          ["C4", 4], ["REST", 1],
-          ["G4", 1],
-          ["E4", 0.5], ["F4", 0.5], ["G4", 1], ["G4", 1.5], ["G4", 0.5],
-          ["A4", 0.5], ["B4", 0.5], ["C5", 1], ["C5", 2],
-          ["E4", 0.5], ["F4", 0.5], ["G4", 1], ["G4", 1], ["G4", 1],
-          ["A4", 0.5], ["G4", 0.5], ["F4", 1], ["F4", 2],
-          ["E4", 1], ["G4", 1], ["C4", 1], ["E4", 1],
-          ["D4", 1], ["F4", 2], ["D5", 1],
-          ["C5", 4]
-        ],
-        harmony: [
-          [["G2"], 1],
-          [["C3", "G3"], 4], [["F3", "C4"], 4], [["C3", "G3"], 4], [["F3", "C4"], 4],
-          [["C3", "G3"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4], [["G2"], 2],
-          [["C3", "G3"], 4], [["F3", "C4"], 4], [["C3", "G3"], 4], [["F3", "C4"], 4],
-          [["C3", "G3"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4]
-        ]
-      },
-      {
-        id: "white-christmas",
-        titleZh: "白色聖誕節",
-        titleEn: "White Christmas",
-        bpm: 96,
-        sleighBell: false,
-        melody: [
-          ["E4", 3], ["F4", 0.5], ["E4", 0.5],
-          ["D#4", 1], ["E4", 1], ["F4", 1], ["F#4", 1],
-          ["G4", 3], ["A4", 0.5], ["G4", 0.5],
-          ["F4", 1], ["E4", 1], ["D4", 1], ["C4", 1],
-          ["D4", 1.5], ["E4", 0.5], ["F4", 1], ["F4", 1],
-          ["F4", 2], ["G4", 1], ["F4", 1],
-          ["E4", 4], ["REST", 1],
-          ["E4", 1], ["F4", 1], ["G4", 1],
-          ["A4", 2], ["G4", 1], ["F4", 1],
-          ["E4", 2], ["D4", 1], ["C4", 1],
-          ["D4", 2], ["E4", 1], ["D4", 1],
-          ["G3", 3], ["G4", 1],
-          ["E4", 1.5], ["F4", 0.5], ["G4", 1], ["F4", 1],
-          ["E4", 1.5], ["D4", 0.5], ["C4", 2],
-          ["D4", 3], ["B3", 1],
-          ["C4", 4]
-        ],
-        harmony: [
-          [["C3", "G3"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4],
-          [["F3", "C4"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4],
-          [["F3", "C4"], 4], [["C3", "G3"], 4], [["D3", "A3"], 4], [["G2", "D3"], 4],
-          [["C3", "G3"], 4], [["F3", "C4"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4]
-        ]
-      },
-      {
-        id: "carol-of-the-bells",
-        titleZh: "聖誕鐘聲頌",
-        titleEn: "Carol of the Bells",
-        bpm: 152,
-        sleighBell: true,
-        melody: [
-          ["Bb4", 1], ["A4", 0.5], ["Bb4", 0.5], ["G4", 1],
-          ["Bb4", 1], ["A4", 0.5], ["Bb4", 0.5], ["G4", 1],
-          ["Bb4", 1], ["A4", 0.5], ["Bb4", 0.5], ["G4", 1],
-          ["Bb4", 1], ["A4", 0.5], ["Bb4", 0.5], ["G4", 1],
-          ["D5", 1], ["C5", 0.5], ["D5", 0.5], ["Bb4", 1],
-          ["D5", 1], ["C5", 0.5], ["D5", 0.5], ["Bb4", 1],
-          ["G5", 1], ["G5", 0.5], ["G5", 0.5], ["F5", 0.5], ["Eb5", 0.5],
-          ["D5", 1], ["D5", 0.5], ["D5", 0.5], ["C5", 0.5], ["Bb4", 0.5],
-          ["C5", 1], ["C5", 0.5], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5],
-          ["G4", 1], ["G4", 0.5], ["G4", 0.5], ["G4", 1],
-          ["D4", 0.5], ["E4", 0.5], ["F#4", 0.5], ["G4", 0.5], ["A4", 0.5], ["Bb4", 0.5],
-          ["C5", 0.5], ["D5", 0.5], ["C5", 1], ["Bb4", 1],
-          ["Bb4", 1], ["A4", 0.5], ["Bb4", 0.5], ["G4", 1],
-          ["Bb4", 1], ["A4", 0.5], ["Bb4", 0.5], ["G4", 1],
-          ["D5", 3], ["G4", 3]
-        ],
-        harmony: [
-          [["G2", "D3"], 3], [["G2", "D3"], 3], [["F2", "C3"], 3], [["Eb2", "Bb2"], 3],
-          [["G2", "D3"], 3], [["G2", "D3"], 3], [["C3", "G3"], 3], [["G2", "D3"], 3],
-          [["A2", "E3"], 3], [["D3", "A3"], 3], [["D3", "A3"], 3], [["D3", "A3"], 3],
-          [["G2", "D3"], 3], [["G2", "D3"], 3], [["D3", "A3"], 3], [["G2", "D3"], 3]
-        ]
-      },
-      {
-        id: "winter-wonderland",
-        titleZh: "冬季仙境",
-        titleEn: "Winter Wonderland",
-        bpm: 126,
-        sleighBell: true,
-        melody: [
-          ["G4", 1.5], ["G4", 0.5], ["G4", 2],
-          ["E4", 0.5], ["G4", 2.5], ["REST", 1],
-          ["G4", 1.5], ["G4", 0.5], ["G4", 2],
-          ["E4", 0.5], ["G4", 2.5], ["REST", 1],
-          ["A4", 1.5], ["A4", 0.5], ["A4", 1], ["G4", 1],
-          ["E4", 1.5], ["E4", 0.5], ["E4", 2],
-          ["D4", 1], ["D4", 1], ["D4", 1], ["D4", 1],
-          ["C4", 4],
-          ["B4", 1], ["D5", 1], ["B4", 1], ["D5", 1],
-          ["B4", 1], ["A4", 1], ["G4", 2],
-          ["B4", 1], ["D5", 1], ["B4", 1], ["D5", 1],
-          ["B4", 1], ["A4", 1], ["G4", 2],
-          ["G4", 1.5], ["G4", 0.5], ["G4", 2],
-          ["E4", 0.5], ["G4", 2.5], ["REST", 1],
-          ["A4", 1], ["G4", 1], ["E4", 1], ["D4", 1],
-          ["C4", 4]
-        ],
-        harmony: [
-          [["C3", "G3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4],
-          [["F3", "C4"], 4], [["C3", "G3"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4],
-          [["G2", "D3"], 4], [["G2", "D3"], 4], [["G2", "D3"], 4], [["G2", "D3"], 4],
-          [["C3", "G3"], 4], [["C3", "G3"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4]
-        ]
-      },
-      {
-        id: "little-drummer-boy",
-        titleZh: "小鼓手男孩",
-        titleEn: "The Little Drummer Boy",
-        bpm: 94,
-        sleighBell: false,
-        melody: [
-          ["C4", 2], ["D4", 1], ["E4", 1.5], ["E4", 0.5],
-          ["E4", 1], ["E4", 1], ["F4", 0.5], ["E4", 0.5], ["F4", 1],
-          ["E4", 3], ["REST", 1],
-          ["C4", 1], ["C4", 1], ["D4", 1], ["E4", 1],
-          ["E4", 1], ["E4", 1], ["E4", 1], ["F4", 0.5], ["E4", 0.5],
-          ["F4", 1], ["E4", 3],
-          ["D4", 1], ["E4", 1], ["F4", 1], ["G4", 1],
-          ["G4", 1], ["G4", 1], ["A4", 1], ["G4", 0.5], ["F4", 0.5],
-          ["E4", 3], ["REST", 1],
-          ["D4", 1], ["E4", 1], ["F4", 1], ["G4", 1],
-          ["G4", 1], ["G4", 1], ["A4", 1], ["B4", 0.5], ["A4", 0.5],
-          ["G4", 3], ["F4", 0.5], ["E4", 0.5],
-          ["D4", 3], ["E4", 0.5], ["D4", 0.5],
-          ["C4", 4]
-        ],
-        harmony: [
-          [["C3", "G3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4], [["C3", "G3"], 4],
-          [["C3", "G3"], 4], [["C3", "G3"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4],
-          [["C3", "G3"], 4], [["G2", "D3"], 4], [["G2", "D3"], 4], [["C3", "G3"], 4],
-          [["G2", "D3"], 4], [["C3", "G3"], 4]
-        ]
-      }
+      { id: "jingle-bells", titleZh: "鈴兒響叮噹", titleEn: "Jingle Bells", bpm: 132, sleighBell: true,
+        melody: [["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",0.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",0.5],["F4",1],["E4",1],["E4",1],["E4",0.5],["E4",0.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",0.5],["E4",4],["F4",1],["F4",1],["F4",1.5],["F4",0.5],["F4",1],["E4",1],["E4",1],["E4",0.5],["E4",0.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]],
+        harmony: [[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["F3","C4"],4],[["C3","G3"],4],[["D3","A3"],4],[["G2","D3"],4],[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["F3","C4"],4],[["C3","G3"],4],[["G2","D3"],4],[["C3","G3"],4]] },
+      { id: "we-wish-you", titleZh: "祝你聖誕快樂", titleEn: "We Wish You a Merry Christmas", bpm: 136, sleighBell: true,
+        melody: [["D4",1],["G4",1],["G4",0.5],["A4",0.5],["G4",0.5],["F#4",0.5],["E4",1],["E4",1],["E4",1],["A4",1],["A4",0.5],["B4",0.5],["A4",0.5],["G4",0.5],["F#4",1],["D4",1],["D4",1],["B4",1],["B4",0.5],["C5",0.5],["B4",0.5],["A4",0.5],["G4",1],["E4",1],["D4",0.5],["D4",0.5],["E4",1],["A4",1],["F#4",1],["G4",2],["D4",1],["G4",1],["G4",1],["G4",1],["F#4",2],["F#4",1],["G4",1],["F#4",1],["E4",1],["D4",2],["A4",1],["B4",1],["A4",1],["G4",1],["D5",1],["D4",1],["D4",0.5],["D4",0.5],["E4",1],["A4",1],["F#4",1],["G4",3]],
+        harmony: [[["D3"],1],[["G2","D3"],3],[["C3","G3"],3],[["A2","E3"],3],[["D3","A3"],3],[["B2","F#3"],3],[["E3","B3"],3],[["C3","G3"],2],[["D3","A3"],1],[["G2","D3"],3],[["G2","D3"],3],[["D3","A3"],3],[["E3","B3"],3],[["D3","A3"],3],[["G2","D3"],3],[["D3","A3"],3],[["C3","G3"],2],[["D3","A3"],1],[["G2","D3"],3]] },
+      { id: "silent-night", titleZh: "平安夜", titleEn: "Silent Night", bpm: 84, sleighBell: false,
+        melody: [["G4",1.5],["A4",0.5],["G4",1],["E4",3],["G4",1.5],["A4",0.5],["G4",1],["E4",3],["D5",2],["D5",1],["B4",3],["C5",2],["C5",1],["G4",3],["A4",2],["A4",1],["C5",1.5],["B4",0.5],["A4",1],["G4",1.5],["A4",0.5],["G4",1],["E4",3],["A4",2],["A4",1],["C5",1.5],["B4",0.5],["A4",1],["G4",1.5],["A4",0.5],["G4",1],["E4",3],["D5",2],["D5",1],["F5",1.5],["D5",0.5],["B4",1],["C5",3],["E5",3],["C5",1.5],["G4",0.5],["E4",1],["G4",1.5],["F4",0.5],["D4",1],["C4",4]],
+        harmony: [[["C3","G3"],3],[["C3","G3"],3],[["C3","G3"],3],[["C3","G3"],3],[["G2","D3"],3],[["G2","D3"],3],[["C3","G3"],3],[["C3","G3"],3],[["F3","C4"],3],[["F3","C4"],3],[["C3","G3"],3],[["C3","G3"],3],[["F3","C4"],3],[["F3","C4"],3],[["C3","G3"],3],[["C3","G3"],3],[["G2","D3"],3],[["G2","D3"],3],[["C3","G3"],3],[["C3","G3"],3],[["C3","G3"],3],[["G2","D3"],3],[["C3","G3"],4]] },
+      { id: "deck-the-halls", titleZh: "裝飾大廳", titleEn: "Deck the Halls", bpm: 128, sleighBell: true,
+        melody: [["C5",1.5],["Bb4",0.5],["A4",1],["G4",1],["F4",1],["G4",1],["A4",1],["F4",1],["G4",0.5],["A4",0.5],["Bb4",0.5],["G4",0.5],["A4",1.5],["G4",0.5],["F4",1],["E4",1],["F4",2],["C5",1.5],["Bb4",0.5],["A4",1],["G4",1],["F4",1],["G4",1],["A4",1],["F4",1],["G4",0.5],["A4",0.5],["Bb4",0.5],["G4",0.5],["A4",1.5],["G4",0.5],["F4",1],["E4",1],["F4",2],["G4",1.5],["A4",0.5],["Bb4",1],["G4",1],["A4",1.5],["Bb4",0.5],["C5",1],["G4",1],["A4",0.5],["B4",0.5],["C5",1],["D5",0.5],["E5",0.5],["F5",1],["E5",1],["D5",1],["C5",2],["C5",1.5],["Bb4",0.5],["A4",1],["G4",1],["F4",1],["G4",1],["A4",1],["F4",1],["D5",0.5],["D5",0.5],["D5",0.5],["D5",0.5],["C5",1.5],["Bb4",0.5],["A4",1],["G4",1],["F4",2]],
+        harmony: [[["F3","C4"],4],[["F3","C4"],4],[["C3","G3"],4],[["F3","C4"],4],[["F3","C4"],4],[["F3","C4"],4],[["C3","G3"],4],[["F3","C4"],4],[["C3","G3"],4],[["F3","C4"],4],[["F3","C4"],2],[["G3","D4"],2],[["C3","G3"],4],[["F3","C4"],4],[["F3","C4"],4],[["Bb2","F3"],2],[["C3","G3"],2],[["F3","C4"],4]] },
+      { id: "joy-to-the-world", titleZh: "普世歡騰", titleEn: "Joy to the World", bpm: 118, sleighBell: true,
+        melody: [["D5",2],["C#5",1.5],["B4",0.5],["A4",3],["G4",1],["F#4",2],["E4",2],["D4",3],["A4",1],["B4",3],["B4",1],["C#5",3],["C#5",1],["D5",3],["D5",1],["D5",1],["C#5",1],["B4",1],["A4",1],["A4",1.5],["G4",0.5],["F#4",1],["D5",1],["D5",1],["C#5",1],["B4",1],["A4",1],["A4",1.5],["G4",0.5],["F#4",1],["F#4",1],["F#4",1],["F#4",1],["F#4",1],["F#4",0.5],["G4",0.5],["A4",3],["G4",0.5],["F#4",0.5],["E4",1],["E4",1],["E4",1],["E4",0.5],["F#4",0.5],["G4",3],["F#4",0.5],["E4",0.5],["D4",1],["D5",2],["B4",1],["A4",1.5],["G4",0.5],["F#4",1],["G4",1],["F#4",2],["E4",2],["D4",4]],
+        harmony: [[["D3","A3"],4],[["D3","A3"],4],[["A2","E3"],4],[["D3","A3"],4],[["G2","D3"],4],[["A2","E3"],4],[["D3","A3"],4],[["D3","A3"],4],[["D3","A3"],4],[["D3","A3"],4],[["D3","A3"],4],[["D3","A3"],4],[["D3","A3"],4],[["A2","E3"],4],[["A2","E3"],4],[["D3","A3"],4],[["D3","A3"],4],[["A2","E3"],4],[["D3","A3"],4]] },
+      { id: "o-christmas-tree", titleZh: "聖誕樹", titleEn: "O Christmas Tree (O Tannenbaum)", bpm: 102, sleighBell: false,
+        melody: [["C4",1],["F4",1.5],["F4",0.5],["F4",1],["G4",1],["A4",1.5],["A4",0.5],["A4",1.5],["A4",0.5],["G4",0.5],["A4",0.5],["Bb4",1],["E4",1],["G4",1],["F4",2],["C5",1],["C5",0.5],["A4",0.5],["D5",1.5],["C5",0.5],["C5",0.5],["Bb4",0.5],["Bb4",1.5],["Bb4",1],["Bb4",0.5],["G4",0.5],["C5",1.5],["Bb4",0.5],["Bb4",0.5],["A4",0.5],["A4",1.5],["C4",1],["F4",1.5],["F4",0.5],["F4",1],["G4",1],["A4",1.5],["A4",0.5],["A4",1.5],["A4",0.5],["G4",0.5],["A4",0.5],["Bb4",1],["E4",1],["G4",1],["F4",3]],
+        harmony: [[["C3"],1],[["F3","C4"],3],[["F3","C4"],3],[["F3","C4"],3],[["C3","G3"],3],[["F3","C4"],3],[["F3","C4"],3],[["Bb2","F3"],3],[["C3","G3"],3],[["F3","C4"],3],[["F3","C4"],3],[["F3","C4"],3],[["F3","C4"],3],[["C3","G3"],3],[["F3","C4"],3]] },
+      { id: "hark-the-herald", titleZh: "聽啊！天使高聲唱", titleEn: "Hark! The Herald Angels Sing", bpm: 116, sleighBell: false,
+        melody: [["C4",1],["F4",1],["F4",1.5],["E4",0.5],["F4",1],["A4",1],["A4",1],["G4",1],["C5",1],["C5",1],["C5",1.5],["Bb4",0.5],["A4",1],["G4",1],["A4",2],["C4",1],["F4",1],["F4",1.5],["E4",0.5],["F4",1],["A4",1],["A4",1],["G4",1],["C5",1],["G4",1],["G4",1.5],["E4",0.5],["E4",1],["D4",1],["C4",2],["C5",1],["C5",1],["C5",1],["F4",1],["Bb4",1],["A4",1],["A4",1],["G4",1],["C5",1],["C5",1],["C5",1],["F4",1],["Bb4",1],["A4",1],["A4",1],["G4",1],["D5",1],["D5",1],["D5",1],["C5",1],["Bb4",1],["A4",1],["Bb4",2],["G4",1],["A4",0.5],["Bb4",0.5],["C5",1.5],["F4",0.5],["F4",1],["G4",1],["F4",2]],
+        harmony: [[["F3","C4"],4],[["F3","C4"],2],[["C3","G3"],2],[["F3","C4"],4],[["C3","G3"],2],[["F3","C4"],2],[["F3","C4"],4],[["F3","C4"],2],[["C3","G3"],2],[["C3","G3"],2],[["G3","D4"],2],[["C3","G3"],4],[["F3","C4"],4],[["Bb2","F3"],2],[["C3","G3"],2],[["F3","C4"],4],[["Bb2","F3"],2],[["C3","G3"],2],[["Bb2","F3"],4],[["F3","C4"],2],[["Bb2","F3"],2],[["C3","G3"],2],[["F3","C4"],2],[["C3","G3"],2],[["F3","C4"],2]] },
+      { id: "o-come-all-ye-faithful", titleZh: "齊來崇拜", titleEn: "O Come, All Ye Faithful", bpm: 108, sleighBell: false,
+        melody: [["G4",1],["G4",2],["D4",1],["G4",1],["A4",2],["D4",2],["B4",1],["A4",1],["B4",1],["C5",1],["B4",2],["A4",1],["G4",1],["G4",2],["F#4",1],["E4",1],["F#4",1],["G4",1],["A4",1],["B4",1],["F#4",2],["E4",1.5],["D4",0.5],["D4",3],["REST",1],["D5",2],["C5",1],["B4",1],["C5",2],["B4",2],["A4",1],["B4",1],["G4",1],["A4",1],["F#4",1.5],["E4",0.5],["D4",1],["G4",1],["G4",1],["F#4",1],["G4",1],["A4",1],["G4",2],["D4",1],["B4",1],["B4",1],["A4",1],["B4",1],["C5",1],["B4",2],["A4",1],["B4",1],["C5",1],["B4",1],["A4",1],["G4",1],["F#4",2],["G4",1],["C5",1],["B4",2],["A4",1.5],["G4",0.5],["G4",4]],
+        harmony: [[["G2"],1],[["G2","D3"],4],[["D3","A3"],4],[["G2","D3"],4],[["G2","D3"],2],[["D3","A3"],2],[["E3","B3"],4],[["D3","A3"],4],[["A2","E3"],4],[["D3","A3"],4],[["G2","D3"],4],[["C3","G3"],2],[["G2","D3"],2],[["D3","A3"],4],[["D3","A3"],4],[["G2","D3"],4],[["G2","D3"],4],[["G2","D3"],4],[["G2","D3"],4],[["C3","G3"],4],[["D3","A3"],4],[["D3","A3"],4],[["G2","D3"],4]] },
+      { id: "the-first-noel", titleZh: "第一個聖誕節", titleEn: "The First Noel", bpm: 100, sleighBell: false,
+        melody: [["F#4",0.5],["E4",0.5],["D4",1.5],["E4",0.5],["F#4",0.5],["G4",0.5],["A4",2],["B4",0.5],["C#5",0.5],["D5",1],["C#5",1],["B4",1],["A4",2],["B4",0.5],["C#5",0.5],["D5",1],["C#5",1],["B4",1],["A4",1],["B4",1],["C#5",1],["D5",1],["A4",1],["G4",1],["F#4",2],["F#4",0.5],["E4",0.5],["D4",1.5],["E4",0.5],["F#4",0.5],["G4",0.5],["A4",2],["B4",0.5],["C#5",0.5],["D5",1],["C#5",1],["B4",1],["A4",2],["D5",0.5],["C#5",0.5],["B4",2],["B4",1],["A4",3],["D5",1],["C#5",1],["B4",1],["A4",1],["B4",1],["C#5",1],["D5",1],["A4",1],["G4",1],["F#4",3]],
+        harmony: [[["D3"],1],[["D3","A3"],3],[["D3","A3"],3],[["G2","D3"],3],[["D3","A3"],3],[["G2","D3"],3],[["D3","A3"],3],[["A2","E3"],3],[["D3","A3"],3],[["D3","A3"],3],[["D3","A3"],3],[["G2","D3"],3],[["D3","A3"],3],[["G2","D3"],3],[["A2","E3"],3],[["G2","D3"],3],[["D3","A3"],3],[["A2","E3"],3],[["D3","A3"],3]] },
+      { id: "rudolph", titleZh: "紅鼻子馴鹿魯道夫", titleEn: "Rudolph the Red-Nosed Reindeer", bpm: 138, sleighBell: true,
+        melody: [["G4",0.5],["A4",1],["G4",0.5],["E4",1],["C5",1],["A4",1],["G4",3],["G4",0.5],["A4",0.5],["G4",0.5],["A4",0.5],["G4",1],["C5",1],["B4",4],["F4",0.5],["G4",1],["F4",0.5],["D4",1],["B4",1],["A4",1],["G4",3],["G4",0.5],["A4",0.5],["G4",0.5],["A4",0.5],["G4",1],["A4",1],["E4",4],["G4",0.5],["A4",1],["G4",0.5],["E4",1],["C5",1],["A4",1],["G4",3],["G4",0.5],["A4",0.5],["G4",0.5],["A4",0.5],["G4",1],["C5",1],["B4",4],["F4",0.5],["G4",1],["F4",0.5],["D4",1],["B4",1],["A4",1],["G4",3],["G4",0.5],["A4",0.5],["G4",0.5],["A4",0.5],["G4",1],["D5",1],["C5",4]],
+        harmony: [[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["G2","D3"],4],[["G2","D3"],4],[["G2","D3"],4],[["G2","D3"],4],[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["G2","D3"],4],[["G2","D3"],4],[["G2","D3"],4],[["G2","D3"],4],[["C3","G3"],4]] },
+      { id: "santa-claus-is-coming", titleZh: "聖誕老人進城來", titleEn: "Santa Claus Is Comin' to Town", bpm: 136, sleighBell: true,
+        melody: [["G4",1],["E4",0.5],["F4",0.5],["G4",1],["G4",1.5],["G4",0.5],["A4",0.5],["B4",0.5],["C5",1],["C5",2],["E4",0.5],["F4",0.5],["G4",1],["G4",1],["G4",1],["A4",0.5],["G4",0.5],["F4",1],["F4",2],["E4",1],["G4",1],["C4",1],["E4",1],["D4",1],["F4",2],["B3",1],["C4",4],["REST",1],["G4",1],["E4",0.5],["F4",0.5],["G4",1],["G4",1.5],["G4",0.5],["A4",0.5],["B4",0.5],["C5",1],["C5",2],["E4",0.5],["F4",0.5],["G4",1],["G4",1],["G4",1],["A4",0.5],["G4",0.5],["F4",1],["F4",2],["E4",1],["G4",1],["C4",1],["E4",1],["D4",1],["F4",2],["D5",1],["C5",4]],
+        harmony: [[["G2"],1],[["C3","G3"],4],[["F3","C4"],4],[["C3","G3"],4],[["F3","C4"],4],[["C3","G3"],4],[["G2","D3"],4],[["C3","G3"],4],[["G2"],2],[["C3","G3"],4],[["F3","C4"],4],[["C3","G3"],4],[["F3","C4"],4],[["C3","G3"],4],[["G2","D3"],4],[["C3","G3"],4]] },
+      { id: "white-christmas", titleZh: "白色聖誕節", titleEn: "White Christmas", bpm: 96, sleighBell: false,
+        melody: [["E4",3],["F4",0.5],["E4",0.5],["D#4",1],["E4",1],["F4",1],["F#4",1],["G4",3],["A4",0.5],["G4",0.5],["F4",1],["E4",1],["D4",1],["C4",1],["D4",1.5],["E4",0.5],["F4",1],["F4",1],["F4",2],["G4",1],["F4",1],["E4",4],["REST",1],["E4",1],["F4",1],["G4",1],["A4",2],["G4",1],["F4",1],["E4",2],["D4",1],["C4",1],["D4",2],["E4",1],["D4",1],["G3",3],["G4",1],["E4",1.5],["F4",0.5],["G4",1],["F4",1],["E4",1.5],["D4",0.5],["C4",2],["D4",3],["B3",1],["C4",4]],
+        harmony: [[["C3","G3"],4],[["G2","D3"],4],[["C3","G3"],4],[["C3","G3"],4],[["F3","C4"],4],[["G2","D3"],4],[["C3","G3"],4],[["C3","G3"],4],[["F3","C4"],4],[["C3","G3"],4],[["D3","A3"],4],[["G2","D3"],4],[["C3","G3"],4],[["F3","C4"],4],[["G2","D3"],4],[["C3","G3"],4]] },
+      { id: "carol-of-the-bells", titleZh: "聖誕鐘聲頌", titleEn: "Carol of the Bells", bpm: 152, sleighBell: true,
+        melody: [["Bb4",1],["A4",0.5],["Bb4",0.5],["G4",1],["Bb4",1],["A4",0.5],["Bb4",0.5],["G4",1],["Bb4",1],["A4",0.5],["Bb4",0.5],["G4",1],["Bb4",1],["A4",0.5],["Bb4",0.5],["G4",1],["D5",1],["C5",0.5],["D5",0.5],["Bb4",1],["D5",1],["C5",0.5],["D5",0.5],["Bb4",1],["G5",1],["G5",0.5],["G5",0.5],["F5",0.5],["Eb5",0.5],["D5",1],["D5",0.5],["D5",0.5],["C5",0.5],["Bb4",0.5],["C5",1],["C5",0.5],["C5",0.5],["D5",0.5],["C5",0.5],["G4",1],["G4",0.5],["G4",0.5],["G4",1],["D4",0.5],["E4",0.5],["F#4",0.5],["G4",0.5],["A4",0.5],["Bb4",0.5],["C5",0.5],["D5",0.5],["C5",1],["Bb4",1],["Bb4",1],["A4",0.5],["Bb4",0.5],["G4",1],["Bb4",1],["A4",0.5],["Bb4",0.5],["G4",1],["D5",3],["G4",3]],
+        harmony: [[["G2","D3"],3],[["G2","D3"],3],[["F2","C3"],3],[["Eb2","Bb2"],3],[["G2","D3"],3],[["G2","D3"],3],[["C3","G3"],3],[["G2","D3"],3],[["A2","E3"],3],[["D3","A3"],3],[["D3","A3"],3],[["D3","A3"],3],[["G2","D3"],3],[["G2","D3"],3],[["D3","A3"],3],[["G2","D3"],3]] },
+      { id: "winter-wonderland", titleZh: "冬季仙境", titleEn: "Winter Wonderland", bpm: 126, sleighBell: true,
+        melody: [["G4",1.5],["G4",0.5],["G4",2],["E4",0.5],["G4",2.5],["REST",1],["G4",1.5],["G4",0.5],["G4",2],["E4",0.5],["G4",2.5],["REST",1],["A4",1.5],["A4",0.5],["A4",1],["G4",1],["E4",1.5],["E4",0.5],["E4",2],["D4",1],["D4",1],["D4",1],["D4",1],["C4",4],["B4",1],["D5",1],["B4",1],["D5",1],["B4",1],["A4",1],["G4",2],["B4",1],["D5",1],["B4",1],["D5",1],["B4",1],["A4",1],["G4",2],["G4",1.5],["G4",0.5],["G4",2],["E4",0.5],["G4",2.5],["REST",1],["A4",1],["G4",1],["E4",1],["D4",1],["C4",4]],
+        harmony: [[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["F3","C4"],4],[["C3","G3"],4],[["G2","D3"],4],[["C3","G3"],4],[["G2","D3"],4],[["G2","D3"],4],[["G2","D3"],4],[["G2","D3"],4],[["C3","G3"],4],[["C3","G3"],4],[["G2","D3"],4],[["C3","G3"],4]] },
+      { id: "little-drummer-boy", titleZh: "小鼓手男孩", titleEn: "The Little Drummer Boy", bpm: 94, sleighBell: false,
+        melody: [["C4",2],["D4",1],["E4",1.5],["E4",0.5],["E4",1],["E4",1],["F4",0.5],["E4",0.5],["F4",1],["E4",3],["REST",1],["C4",1],["C4",1],["D4",1],["E4",1],["E4",1],["E4",1],["E4",1],["F4",0.5],["E4",0.5],["F4",1],["E4",3],["D4",1],["E4",1],["F4",1],["G4",1],["G4",1],["G4",1],["A4",1],["G4",0.5],["F4",0.5],["E4",3],["REST",1],["D4",1],["E4",1],["F4",1],["G4",1],["G4",1],["G4",1],["A4",1],["B4",0.5],["A4",0.5],["G4",3],["F4",0.5],["E4",0.5],["D4",3],["E4",0.5],["D4",0.5],["C4",4]],
+        harmony: [[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["C3","G3"],4],[["G2","D3"],4],[["C3","G3"],4],[["C3","G3"],4],[["G2","D3"],4],[["G2","D3"],4],[["C3","G3"],4],[["G2","D3"],4],[["C3","G3"],4]] }
     ];
 
-    /**
-     * 3. Web Audio API 聖誕合成引擎
-     */
     class ChristmasSynthEngine {
       constructor() {
-        this.ctx = null;
-        this.masterGain = null;
-        this.analyser = null;
-        this.noiseBuffer = null;
-
-        this.isPlaying = false;
-        this.currentSongIndex = 0;
-        this.tonePreset = "musicbox";
-        this.speedRate = 1.0;
-        this.volume = 0.8;
-        this.loopMode = "all";
-
-        this.currentBeat = 0;
-        this.totalBeats = 0;
-        this.lastTickTime = 0;
-
-        this.melodyEvents = [];
-        this.harmonyEvents = [];
-        this.nextMelodyIdx = 0;
-        this.nextHarmonyIdx = 0;
-        this.nextBellBeat = 0;
-
-        this.schedulerTimer = null;
-        this.onSongEnded = null;
+        this.ctx = null; this.masterGain = null; this.analyser = null; this.noiseBuffer = null;
+        this.isPlaying = false; this.currentSongIndex = 0; this.tonePreset = "musicbox";
+        this.speedRate = 1.0; this.volume = 0.8; this.loopMode = "all";
+        this.currentBeat = 0; this.totalBeats = 0; this.lastTickTime = 0;
+        this.melodyEvents = []; this.harmonyEvents = [];
+        this.nextMelodyIdx = 0; this.nextHarmonyIdx = 0; this.nextBellBeat = 0;
+        this.schedulerTimer = null; this.onSongEnded = null;
       }
 
       async ensureAudioContext() {
@@ -1715,178 +1177,87 @@
           if (!this.ctx) {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             this.ctx = new AudioCtx();
-
             this.masterGain = this.ctx.createGain();
             this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
-
             this.analyser = this.ctx.createAnalyser();
-            this.analyser.fftSize = 64;
-            this.analyser.smoothingTimeConstant = 0.82;
-
-            this.masterGain.connect(this.analyser);
-            this.analyser.connect(this.ctx.destination);
-
-            this.noiseBuffer = this._createWhiteNoiseBuffer();
+            this.analyser.fftSize = 64; this.analyser.smoothingTimeConstant = 0.82;
+            this.masterGain.connect(this.analyser); this.analyser.connect(this.ctx.destination);
+            const bufferSize = this.ctx.sampleRate * 0.5;
+            this.noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+            const data = this.noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
           }
-
-          if (this.ctx.state === "suspended") {
-            await this.ctx.resume();
-          }
-        } catch (err) {
-          console.error("音訊初始化失敗:", err);
-        }
-      }
-
-      _createWhiteNoiseBuffer() {
-        const bufferSize = this.ctx.sampleRate * 0.5;
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = Math.random() * 2 - 1;
-        }
-        return buffer;
+          if (this.ctx.state === "suspended") await this.ctx.resume();
+        } catch (err) { console.error("音訊初始化失敗:", err); }
       }
 
       loadSong(index, autoPlay = false) {
         this.currentSongIndex = (index + SONGS.length) % SONGS.length;
         const song = SONGS[this.currentSongIndex];
-
-        this.melodyEvents = [];
-        let cursor = 0;
-        for (const [note, beats] of song.melody) {
-          this.melodyEvents.push({
-            note,
-            startBeat: cursor,
-            durationBeats: beats
-          });
-          cursor += beats;
-        }
+        this.melodyEvents = []; let cursor = 0;
+        for (const [note, beats] of song.melody) { this.melodyEvents.push({ note, startBeat: cursor, durationBeats: beats }); cursor += beats; }
         this.totalBeats = cursor;
-
-        this.harmonyEvents = [];
-        let hCursor = 0;
-        for (const [notes, beats] of song.harmony) {
-          this.harmonyEvents.push({
-            notes,
-            startBeat: hCursor,
-            durationBeats: beats
-          });
-          hCursor += beats;
-        }
-
+        this.harmonyEvents = []; let hCursor = 0;
+        for (const [notes, beats] of song.harmony) { this.harmonyEvents.push({ notes, startBeat: hCursor, durationBeats: beats }); hCursor += beats; }
         this.seekToBeat(0);
-
-        if (autoPlay) {
-          this.play();
-        }
+        if (autoPlay) this.play();
       }
 
       seekToBeat(targetBeat) {
         const clamped = Math.max(0, Math.min(this.totalBeats, targetBeat));
         this.currentBeat = clamped;
-
         this.nextMelodyIdx = this.melodyEvents.findIndex(e => e.startBeat >= clamped - 0.001);
         if (this.nextMelodyIdx === -1) this.nextMelodyIdx = this.melodyEvents.length;
-
         this.nextHarmonyIdx = this.harmonyEvents.findIndex(e => e.startBeat >= clamped - 0.001);
         if (this.nextHarmonyIdx === -1) this.nextHarmonyIdx = this.harmonyEvents.length;
-
         this.nextBellBeat = Math.ceil(clamped);
       }
 
       async play() {
         await this.ensureAudioContext();
         if (this.isPlaying) return;
-
-        if (this.currentBeat >= this.totalBeats - 0.01) {
-          this.seekToBeat(0);
-        }
-
+        if (this.currentBeat >= this.totalBeats - 0.01) this.seekToBeat(0);
         this.isPlaying = true;
         this.lastTickTime = performance.now();
-
         this.schedulerTimer = setInterval(() => this._schedulerTick(), 25);
       }
 
       pause() {
         this.isPlaying = false;
-        if (this.schedulerTimer) {
-          clearInterval(this.schedulerTimer);
-          this.schedulerTimer = null;
-        }
+        if (this.schedulerTimer) { clearInterval(this.schedulerTimer); this.schedulerTimer = null; }
       }
 
-      stop() {
-        this.pause();
-        this.seekToBeat(0);
-      }
-
+      stop() { this.pause(); this.seekToBeat(0); }
       setVolume(val) {
         this.volume = Math.max(0, Math.min(1, val));
-        if (this.masterGain && this.ctx) {
-          this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
-        }
+        if (this.masterGain && this.ctx) this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
       }
-
-      setSpeed(rate) {
-        this.speedRate = rate;
-      }
-
-      setTone(preset) {
-        this.tonePreset = preset;
-      }
-
-      getEffectiveBpm() {
-        return SONGS[this.currentSongIndex].bpm * this.speedRate;
-      }
-
-      getElapsedSeconds() {
-        return (this.currentBeat / this.getEffectiveBpm()) * 60;
-      }
-
-      getTotalSeconds() {
-        return (this.totalBeats / this.getEffectiveBpm()) * 60;
-      }
+      setSpeed(rate) { this.speedRate = rate; }
+      setTone(preset) { this.tonePreset = preset; }
+      getEffectiveBpm() { return SONGS[this.currentSongIndex].bpm * this.speedRate; }
+      getElapsedSeconds() { return (this.currentBeat / this.getEffectiveBpm()) * 60; }
+      getTotalSeconds() { return (this.totalBeats / this.getEffectiveBpm()) * 60; }
 
       _schedulerTick() {
         if (!this.isPlaying || !this.ctx) return;
-
         const nowPerf = performance.now();
         const deltaSec = (nowPerf - this.lastTickTime) / 1000;
         this.lastTickTime = nowPerf;
-
-        const effectiveBpm = this.getEffectiveBpm();
-        const beatsPerSec = effectiveBpm / 60;
+        const beatsPerSec = this.getEffectiveBpm() / 60;
         this.currentBeat += deltaSec * beatsPerSec;
-
-        const lookaheadBeats = 0.25;
-        const horizonBeat = this.currentBeat + lookaheadBeats;
+        const horizonBeat = this.currentBeat + 0.25;
         const song = SONGS[this.currentSongIndex];
 
-        while (
-          this.nextMelodyIdx < this.melodyEvents.length &&
-          this.melodyEvents[this.nextMelodyIdx].startBeat <= horizonBeat
-        ) {
-          const ev = this.melodyEvents[this.nextMelodyIdx];
-          const delaySec = Math.max(0, (ev.startBeat - this.currentBeat) / beatsPerSec);
-          const durSec = (ev.durationBeats / beatsPerSec) * 0.92;
-          this._triggerNote(ev.note, this.ctx.currentTime + delaySec, durSec, true);
-          this.nextMelodyIdx++;
+        while (this.nextMelodyIdx < this.melodyEvents.length && this.melodyEvents[this.nextMelodyIdx].startBeat <= horizonBeat) {
+          const ev = this.melodyEvents[this.nextMelodyIdx++];
+          this._triggerNote(ev.note, this.ctx.currentTime + Math.max(0, (ev.startBeat - this.currentBeat) / beatsPerSec), (ev.durationBeats / beatsPerSec) * 0.92, true);
         }
-
-        while (
-          this.nextHarmonyIdx < this.harmonyEvents.length &&
-          this.harmonyEvents[this.nextHarmonyIdx].startBeat <= horizonBeat
-        ) {
-          const ev = this.harmonyEvents[this.nextHarmonyIdx];
+        while (this.nextHarmonyIdx < this.harmonyEvents.length && this.harmonyEvents[this.nextHarmonyIdx].startBeat <= horizonBeat) {
+          const ev = this.harmonyEvents[this.nextHarmonyIdx++];
           const delaySec = Math.max(0, (ev.startBeat - this.currentBeat) / beatsPerSec);
           const durSec = (ev.durationBeats / beatsPerSec) * 0.88;
-          for (const n of ev.notes) {
-            this._triggerNote(n, this.ctx.currentTime + delaySec, durSec, false);
-          }
-          this.nextHarmonyIdx++;
+          for (const n of ev.notes) this._triggerNote(n, this.ctx.currentTime + delaySec, durSec, false);
         }
-
         if (song.sleighBell) {
           while (this.nextBellBeat <= horizonBeat && this.nextBellBeat < this.totalBeats) {
             const delaySec = Math.max(0, (this.nextBellBeat - this.currentBeat) / beatsPerSec);
@@ -1894,180 +1265,98 @@
             this.nextBellBeat += 1;
           }
         }
-
         if (this.currentBeat >= this.totalBeats) {
-          if (this.loopMode === "one") {
-            this.seekToBeat(0);
-          } else {
-            this.pause();
-            if (typeof this.onSongEnded === "function") {
-              this.onSongEnded();
-            }
-          }
+          if (this.loopMode === "one") this.seekToBeat(0);
+          else { this.pause(); if (typeof this.onSongEnded === "function") this.onSongEnded(); }
         }
       }
 
       _triggerNote(noteName, startTime, durationSec, isMelody) {
         const freq = NOTE_FREQ[noteName];
         if (!freq || !this.ctx) return;
-
         const endTime = startTime + Math.max(0.08, durationSec);
-
-        // 輔助函式：建立單一振盪器並套用 ADSR 包絡線
         const playPartial = (type, partialFreq, peak, attack, decayTime, sustainRatio, release, detuneCents = 0, filterFreq = 0) => {
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(partialFreq, startTime);
-          if (detuneCents !== 0) {
-            osc.detune.setValueAtTime(detuneCents, startTime);
-          }
-
+          osc.type = type; osc.frequency.setValueAtTime(partialFreq, startTime);
+          if (detuneCents !== 0) osc.detune.setValueAtTime(detuneCents, startTime);
           gain.gain.setValueAtTime(0.0001, startTime);
           gain.gain.linearRampToValueAtTime(peak, startTime + attack);
-
-          if (decayTime > 0) {
-            const sustainLevel = Math.max(0.0001, peak * sustainRatio);
-            gain.gain.exponentialRampToValueAtTime(sustainLevel, Math.min(endTime, startTime + attack + decayTime));
-          } else {
-            gain.gain.setValueAtTime(peak * sustainRatio, Math.max(startTime + attack, endTime - release));
-          }
-
+          if (decayTime > 0) gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * sustainRatio), Math.min(endTime, startTime + attack + decayTime));
+          else gain.gain.setValueAtTime(peak * sustainRatio, Math.max(startTime + attack, endTime - release));
           gain.gain.exponentialRampToValueAtTime(0.0001, endTime + release);
-
           if (filterFreq > 0) {
             const filter = this.ctx.createBiquadFilter();
             filter.type = "lowpass";
             filter.frequency.setValueAtTime(filterFreq, startTime);
             filter.frequency.exponentialRampToValueAtTime(Math.max(300, filterFreq * 0.45), endTime + release);
-            osc.connect(filter);
-            filter.connect(gain);
-          } else {
-            osc.connect(gain);
-          }
-
+            osc.connect(filter); filter.connect(gain);
+          } else osc.connect(gain);
           gain.connect(this.masterGain);
-          osc.start(startTime);
-          osc.stop(endTime + release + 0.03);
+          osc.start(startTime); osc.stop(endTime + release + 0.03);
         };
 
         switch (this.tonePreset) {
-          case "musicbox": {
-            // 1. 音樂盒：清脆基音＋高八度短促鈴片泛音
+          case "musicbox":
             playPartial(isMelody ? "sine" : "triangle", freq, isMelody ? 0.26 : 0.08, 0.008, 0.35, 0.35, 0.14);
-            if (isMelody) {
-              playPartial("sine", freq * 2, 0.075, 0.005, 0.18, 0.01, 0.08);
-            }
+            if (isMelody) playPartial("sine", freq * 2, 0.075, 0.005, 0.18, 0.01, 0.08);
             break;
-          }
-
-          case "celesta": {
-            // 2. 鋼片琴 (Celesta)：圓潤正弦基音＋純淨雙倍/四倍鐘片泛音
+          case "celesta":
             playPartial("sine", freq, isMelody ? 0.28 : 0.09, 0.012, 0.45, 0.4, 0.22);
-            if (isMelody) {
-              playPartial("sine", freq * 2, 0.09, 0.008, 0.22, 0.05, 0.12);
-              playPartial("sine", freq * 4, 0.025, 0.004, 0.09, 0.01, 0.06);
-            }
+            if (isMelody) { playPartial("sine", freq * 2, 0.09, 0.008, 0.22, 0.05, 0.12); playPartial("sine", freq * 4, 0.025, 0.004, 0.09, 0.01, 0.06); }
             break;
-          }
-
-          case "organ": {
-            // 3. 教堂管風琴 (Church Organ)：多音栓八度疊加＋飽滿持續聖詩音色
+          case "organ":
             const basePeak = isMelody ? 0.15 : 0.055;
             playPartial("triangle", freq, basePeak, 0.03, 0, 0.92, 0.18, -3);
             playPartial("sine", freq * 2, basePeak * 0.65, 0.035, 0, 0.9, 0.18, 3);
-            if (isMelody) {
-              playPartial("sine", freq * 0.5, basePeak * 0.55, 0.04, 0, 0.88, 0.18);
-              playPartial("sine", freq * 3, basePeak * 0.22, 0.04, 0, 0.85, 0.16);
-            }
+            if (isMelody) { playPartial("sine", freq * 0.5, basePeak * 0.55, 0.04, 0, 0.88, 0.18); playPartial("sine", freq * 3, basePeak * 0.22, 0.04, 0, 0.85, 0.16); }
             break;
-          }
-
-          case "bells": {
-            // 4. 聖誕鐘琴 (Tubular Bells)：金屬非整數倍泛音比例，教堂大鐘共鳴
-            const peak = isMelody ? 0.24 : 0.075;
-            playPartial("sine", freq, peak, 0.006, 0.7, 0.25, 0.35);
-            if (isMelody) {
-              playPartial("sine", freq * 2.0, peak * 0.55, 0.005, 0.45, 0.1, 0.25);
-              playPartial("sine", freq * 2.756, peak * 0.32, 0.004, 0.25, 0.02, 0.15);
-              playPartial("sine", freq * 5.404, peak * 0.14, 0.003, 0.12, 0.01, 0.08);
-            }
+          case "bells":
+            const bPeak = isMelody ? 0.24 : 0.075;
+            playPartial("sine", freq, bPeak, 0.006, 0.7, 0.25, 0.35);
+            if (isMelody) { playPartial("sine", freq * 2.0, bPeak * 0.55, 0.005, 0.45, 0.1, 0.25); playPartial("sine", freq * 2.756, bPeak * 0.32, 0.004, 0.25, 0.02, 0.15); playPartial("sine", freq * 5.404, bPeak * 0.14, 0.003, 0.12, 0.01, 0.08); }
             break;
-          }
-
-          case "strings": {
-            // 5. 溫暖弦樂 (Warm Strings)：緩慢起音 (Slow Attack)＋雙聲部微失諧交響合奏
-            const peak = isMelody ? 0.14 : 0.055;
-            const attack = Math.min(0.16, durationSec * 0.35);
-            playPartial("sawtooth", freq, peak, attack, 0, 0.85, 0.25, -7, 1650);
-            playPartial("sawtooth", freq, peak, attack, 0, 0.85, 0.25, 7, 1650);
+          case "strings":
+            const sPeak = isMelody ? 0.14 : 0.055;
+            const atk = Math.min(0.16, durationSec * 0.35);
+            playPartial("sawtooth", freq, sPeak, atk, 0, 0.85, 0.25, -7, 1650);
+            playPartial("sawtooth", freq, sPeak, atk, 0, 0.85, 0.25, 7, 1650);
             break;
-          }
-
-          case "epiano": {
-            // 6. 電鋼琴 (Rhodes Electric Piano)：溫暖基音＋經典鐘鈴音叉泛音
-            const peak = isMelody ? 0.25 : 0.085;
-            playPartial("sine", freq, peak, 0.01, 0.55, 0.38, 0.2);
-            playPartial("triangle", freq, peak * 0.35, 0.012, 0.3, 0.2, 0.15, 4, 1400);
-            if (isMelody) {
-              playPartial("sine", freq * 7, peak * 0.12, 0.004, 0.07, 0.01, 0.05);
-            }
+          case "epiano":
+            const ePeak = isMelody ? 0.25 : 0.085;
+            playPartial("sine", freq, ePeak, 0.01, 0.55, 0.38, 0.2);
+            playPartial("triangle", freq, ePeak * 0.35, 0.012, 0.3, 0.2, 0.15, 4, 1400);
+            if (isMelody) playPartial("sine", freq * 7, ePeak * 0.12, 0.004, 0.07, 0.01, 0.05);
             break;
-          }
-
-          case "brass": {
-            // 7. 節慶銅管 (Festive Brass)：明亮低通濾波鋸齒波，慶典朝氣
-            const peak = isMelody ? 0.17 : 0.065;
-            playPartial("sawtooth", freq, peak, 0.035, 0.12, 0.78, 0.12, 0, isMelody ? 2400 : 1200);
-            if (isMelody) {
-              playPartial("triangle", freq, peak * 0.6, 0.03, 0.12, 0.75, 0.12);
-            }
+          case "brass":
+            const brPeak = isMelody ? 0.17 : 0.065;
+            playPartial("sawtooth", freq, brPeak, 0.035, 0.12, 0.78, 0.12, 0, isMelody ? 2400 : 1200);
+            if (isMelody) playPartial("triangle", freq, brPeak * 0.6, 0.03, 0.12, 0.75, 0.12);
             break;
-          }
-
-          case "chiptune":
-          default: {
-            // 8. 復古 8-Bit：懷舊遊戲機方波主旋律＋三角波低音
+          default:
             playPartial(isMelody ? "square" : "triangle", freq, isMelody ? 0.12 : 0.11, 0.008, 0, 0.78, 0.05);
-            break;
-          }
         }
       }
 
       _triggerSleighBell(startTime, level) {
         if (!this.ctx || !this.noiseBuffer) return;
-
-        const noise = this.ctx.createBufferSource();
-        noise.buffer = this.noiseBuffer;
-
-        const filter = this.ctx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.setValueAtTime(6200, startTime);
-        filter.Q.setValueAtTime(4.5, startTime);
-
+        const noise = this.ctx.createBufferSource(); noise.buffer = this.noiseBuffer;
+        const filter = this.ctx.createBiquadFilter(); filter.type = "bandpass";
+        filter.frequency.setValueAtTime(6200, startTime); filter.Q.setValueAtTime(4.5, startTime);
         const gain = this.ctx.createGain();
         gain.gain.setValueAtTime(0.0001, startTime);
         gain.gain.linearRampToValueAtTime(level, startTime + 0.008);
         gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.14);
-
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.masterGain);
-
-        noise.start(startTime);
-        noise.stop(startTime + 0.16);
+        noise.connect(filter); filter.connect(gain); gain.connect(this.masterGain);
+        noise.start(startTime); noise.stop(startTime + 0.16);
       }
     }
 
-    /**
-     * ============================================================================
-     * 4. UI 互動控制、三段字級記憶與寬敞大字歌單渲染
-     * ============================================================================
-     */
     const synth = new ChristmasSynthEngine();
-
+    const appShell = document.getElementById("appShell");
+    const btnExpandPlaylist = document.getElementById("btnExpandPlaylist");
+    const expandBtnText = document.getElementById("expandBtnText");
     const songListContainer = document.getElementById("songListContainer");
-    const playlistCountBadge = document.getElementById("playlistCountBadge");
     const currentTitleZh = document.getElementById("currentTitleZh");
     const currentTitleEn = document.getElementById("currentTitleEn");
     const elapsedTimeEl = document.getElementById("elapsedTime");
@@ -2075,7 +1364,6 @@
     const progressFill = document.getElementById("progressFill");
     const progressThumb = document.getElementById("progressThumb");
     const progressBarArea = document.getElementById("progressBarArea");
-
     const btnPlayPause = document.getElementById("btnPlayPause");
     const iconPlay = document.getElementById("iconPlay");
     const iconPause = document.getElementById("iconPause");
@@ -2085,7 +1373,6 @@
     const btnLoop = document.getElementById("btnLoop");
     const iconLoopAll = document.getElementById("iconLoopAll");
     const iconLoopOne = document.getElementById("iconLoopOne");
-
     const statusDot = document.getElementById("statusDot");
     const statusText = document.getElementById("statusText");
     const toneBadge = document.getElementById("toneBadge");
@@ -2096,80 +1383,57 @@
     const srLivePolite = document.getElementById("srLivePolite");
     const srLiveAssertive = document.getElementById("srLiveAssertive");
 
-    // 螢幕報讀器語音播報函式（確保相同訊息連續觸發時 VoiceOver / TalkBack 也會重新朗讀）
     let srToggleSpace = false;
     function announceScreenReader(message, assertive = false) {
       const target = assertive ? srLiveAssertive : srLivePolite;
       if (!target) return;
       srToggleSpace = !srToggleSpace;
       target.textContent = "";
-      setTimeout(() => {
-        target.textContent = message + (srToggleSpace ? "\u00A0" : "");
-      }, 30);
+      setTimeout(() => { target.textContent = message + (srToggleSpace ? "\u00A0" : ""); }, 30);
     }
 
     let toastTimeout = null;
     function showToast(msg, speak = true, assertive = false) {
-      toastBox.textContent = msg;
-      toastBox.classList.add("show");
+      toastBox.textContent = msg; toastBox.classList.add("show");
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toastBox.classList.remove("show"), 1900);
-      if (speak) {
-        announceScreenReader(msg, assertive);
-      }
+      toastTimeout = setTimeout(() => toastBox.classList.remove("show"), 1800);
+      if (speak) announceScreenReader(msg, assertive);
     }
 
-    // 三段字體大小切換與 localStorage 記憶
+    // 手機版一鍵「展開歌單 / 收合主控」切換
+    let isPlaylistExpanded = false;
+    btnExpandPlaylist.addEventListener("click", () => {
+      isPlaylistExpanded = !isPlaylistExpanded;
+      appShell.classList.toggle("playlist-expanded", isPlaylistExpanded);
+      btnExpandPlaylist.setAttribute("aria-expanded", isPlaylistExpanded ? "true" : "false");
+      expandBtnText.textContent = isPlaylistExpanded ? "返回主控 ▼" : "展開歌單 ▲";
+      btnExpandPlaylist.setAttribute("aria-label", isPlaylistExpanded ? "收合歌單並返回隨身聽主控台" : "展開全螢幕歌單以方便滑動選曲");
+      announceScreenReader(isPlaylistExpanded ? "已展開全螢幕歌單" : "已返回隨身聽主控台", true);
+      if (!isPlaylistExpanded) setTimeout(resizeCanvases, 30);
+    });
+
+    // 三段字體大小切換
     const fontBtns = document.querySelectorAll(".font-btn");
     function applyFontScale(scale, notify = false) {
-      const validScales = ["normal", "large", "xlarge"];
-      const chosen = validScales.includes(scale) ? scale : "large";
+      const chosen = ["normal", "large", "xlarge"].includes(scale) ? scale : "large";
       document.documentElement.setAttribute("data-font-scale", chosen);
-
       fontBtns.forEach(btn => {
         const isSelected = btn.dataset.scale === chosen;
         btn.classList.toggle("active", isSelected);
         btn.setAttribute("aria-checked", isSelected ? "true" : "false");
       });
-
-      try {
-        localStorage.setItem("holiday_walkman_font_scale", chosen);
-      } catch (e) {}
-
-      // 字級改變可能影響舞台畫布高度，重新校準畫布尺寸
+      try { localStorage.setItem("holiday_walkman_font_scale", chosen); } catch (e) {}
       setTimeout(resizeCanvases, 30);
-
-      if (notify) {
-        const labels = { normal: "標準字體", large: "大字體模式", xlarge: "特大字體模式" };
-        showToast(`已切換為：${labels[chosen]}`, true);
-      }
+      if (notify) showToast(`已切換為：${{ normal: "標準字體", large: "大字體模式", xlarge: "特大字體模式" }[chosen]}`, true);
     }
-
-    fontBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        applyFontScale(btn.dataset.scale, true);
-      });
-    });
-
-    // 啟動時載入先前儲存的字體設定（預設為 large 大字）
-    (() => {
-      let savedScale = "large";
-      try {
-        const stored = localStorage.getItem("holiday_walkman_font_scale");
-        if (stored) savedScale = stored;
-      } catch (e) {}
-      applyFontScale(savedScale, false);
-    })();
+    fontBtns.forEach(btn => btn.addEventListener("click", () => applyFontScale(btn.dataset.scale, true)));
 
     function formatTime(sec) {
       if (!isFinite(sec) || sec < 0) sec = 0;
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(Math.floor(sec % 60)).padStart(2, "0");
     }
 
     function renderPlaylist() {
-      playlistCountBadge.textContent = `共 ${SONGS.length} 首`;
       songListContainer.innerHTML = "";
       SONGS.forEach((song, idx) => {
         const isCurrent = idx === synth.currentSongIndex;
@@ -2182,14 +1446,9 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "song-item" + (isCurrent ? " active" : "");
-        btn.style.width = "100%";
-
-        // 為螢幕報讀器提供完整資訊（第幾首、歌名、播放狀態、長度）
         const stateText = isCurrent ? (synth.isPlaying ? "，目前正在播放" : "，目前已選取") : "";
         btn.setAttribute("aria-label", `第 ${idx + 1} 首，${song.titleZh}，${song.titleEn}，時長 ${estSeconds} 秒${stateText}`);
-        if (isCurrent) {
-          btn.setAttribute("aria-current", "true");
-        }
+        if (isCurrent) btn.setAttribute("aria-current", "true");
 
         btn.innerHTML = `
           <div class="song-left" aria-hidden="true">
@@ -2204,61 +1463,46 @@
             <span class="song-duration">${formatTime(estSeconds)}</span>
           </div>
         `;
-
-        btn.addEventListener("click", () => {
-          selectSong(idx, true, true);
-        });
-
+        btn.addEventListener("click", () => selectSong(idx, true, true));
         rowWrapper.appendChild(btn);
         songListContainer.appendChild(rowWrapper);
       });
 
       const activeItem = songListContainer.querySelector(".song-item.active");
-      if (activeItem) {
-        activeItem.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      }
-    }
-
-    function updatePlayerUI() {
-      const song = SONGS[synth.currentSongIndex];
-      currentTitleZh.textContent = song.titleZh;
-      currentTitleEn.textContent = song.titleEn;
-
-      const effBpm = Math.round(synth.getEffectiveBpm());
-      tempoBadge.textContent = `${effBpm} BPM · ${synth.speedRate.toFixed(1)}x`;
-
-      const inst = INSTRUMENT_INFO[synth.tonePreset] || INSTRUMENT_INFO.musicbox;
-      toneBadge.textContent = `樂器：${inst.name}`;
-
-      if (synth.isPlaying) {
-        iconPlay.style.display = "none";
-        iconPause.style.display = "block";
-        btnPlayPause.setAttribute("aria-label", `暫停播放，目前曲目：${song.titleZh}`);
-        statusDot.classList.add("playing");
-        statusText.textContent = "播放中";
-      } else {
-        iconPlay.style.display = "block";
-        iconPause.style.display = "none";
-        btnPlayPause.setAttribute("aria-label", `開始播放，目前曲目：${song.titleZh}`);
-        statusDot.classList.remove("playing");
-        statusText.textContent = synth.currentBeat > 0 ? "已暫停" : "待機中";
-      }
-
-      updateProgressUI();
-      renderPlaylist();
+      if (activeItem) activeItem.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
 
     function updateProgressUI() {
       const elapsed = synth.getElapsedSeconds();
       const total = synth.getTotalSeconds();
       const pct = total > 0 ? Math.min(100, Math.max(0, (elapsed / total) * 100)) : 0;
-
       elapsedTimeEl.textContent = formatTime(elapsed);
       totalTimeEl.textContent = formatTime(total);
       progressFill.style.width = pct + "%";
       progressThumb.style.left = pct + "%";
       progressBarArea.setAttribute("aria-valuenow", Math.round(pct));
       progressBarArea.setAttribute("aria-valuetext", `第 ${Math.floor(elapsed)} 秒，共 ${Math.floor(total)} 秒`);
+    }
+
+    function updatePlayerUI() {
+      const song = SONGS[synth.currentSongIndex];
+      currentTitleZh.textContent = song.titleZh;
+      currentTitleEn.textContent = song.titleEn;
+      tempoBadge.textContent = `${Math.round(synth.getEffectiveBpm())} BPM · ${synth.speedRate.toFixed(1)}x`;
+      const inst = INSTRUMENT_INFO[synth.tonePreset] || INSTRUMENT_INFO.musicbox;
+      toneBadge.textContent = `樂器：${inst.name}`;
+
+      if (synth.isPlaying) {
+        iconPlay.style.display = "none"; iconPause.style.display = "block";
+        btnPlayPause.setAttribute("aria-label", `暫停播放，目前曲目：${song.titleZh}`);
+        statusDot.classList.add("playing"); statusText.textContent = "播放中";
+      } else {
+        iconPlay.style.display = "block"; iconPause.style.display = "none";
+        btnPlayPause.setAttribute("aria-label", `開始播放，目前曲目：${song.titleZh}`);
+        statusDot.classList.remove("playing"); statusText.textContent = synth.currentBeat > 0 ? "已暫停" : "待機中";
+      }
+      updateProgressUI();
+      renderPlaylist();
     }
 
     function selectSong(index, autoPlay = true, announce = false) {
@@ -2268,70 +1512,34 @@
       if (autoPlay) {
         synth.play().then(() => {
           updatePlayerUI();
-          if (announce) {
-            showToast(`正在播放第 ${synth.currentSongIndex + 1} 首：${song.titleZh}`, true, true);
-          }
+          if (announce) showToast(`正在播放：${song.titleZh}`, true, true);
         });
       } else {
         updatePlayerUI();
-        if (announce) {
-          showToast(`已選取第 ${synth.currentSongIndex + 1} 首：${song.titleZh}`, true, true);
-        }
       }
     }
 
-    synth.onSongEnded = () => {
-      const nextIdx = (synth.currentSongIndex + 1) % SONGS.length;
-      selectSong(nextIdx, true, true);
-    };
+    synth.onSongEnded = () => selectSong((synth.currentSongIndex + 1) % SONGS.length, true, true);
 
     btnPlayPause.addEventListener("click", async () => {
       const song = SONGS[synth.currentSongIndex];
-      if (synth.isPlaying) {
-        synth.pause();
-        updatePlayerUI();
-        announceScreenReader(`已暫停：${song.titleZh}`, true);
-      } else {
-        await synth.play();
-        updatePlayerUI();
-        announceScreenReader(`開始播放：${song.titleZh}`, true);
-      }
+      if (synth.isPlaying) { synth.pause(); updatePlayerUI(); announceScreenReader(`已暫停：${song.titleZh}`, true); }
+      else { await synth.play(); updatePlayerUI(); announceScreenReader(`開始播放：${song.titleZh}`, true); }
     });
-
     btnPrev.addEventListener("click", () => {
-      if (synth.getElapsedSeconds() > 3) {
-        synth.seekToBeat(0);
-        updateProgressUI();
-        showToast("已回到曲目開頭", true, true);
-      } else {
-        selectSong(synth.currentSongIndex - 1, synth.isPlaying, true);
-      }
+      if (synth.getElapsedSeconds() > 3) { synth.seekToBeat(0); updateProgressUI(); showToast("已回到曲目開頭", true, true); }
+      else selectSong(synth.currentSongIndex - 1, synth.isPlaying, true);
     });
-
-    btnNext.addEventListener("click", () => {
-      selectSong(synth.currentSongIndex + 1, synth.isPlaying, true);
-    });
-
-    btnStop.addEventListener("click", () => {
-      synth.stop();
-      updatePlayerUI();
-      showToast("已停止並歸零", true, true);
-    });
-
+    btnNext.addEventListener("click", () => selectSong(synth.currentSongIndex + 1, synth.isPlaying, true));
+    btnStop.addEventListener("click", () => { synth.stop(); updatePlayerUI(); showToast("已停止並歸零", true, true); });
     btnLoop.addEventListener("click", () => {
       if (synth.loopMode === "all") {
-        synth.loopMode = "one";
-        iconLoopAll.style.display = "none";
-        iconLoopOne.style.display = "block";
-        btnLoop.setAttribute("aria-pressed", "true");
-        btnLoop.setAttribute("aria-label", "循環模式：目前為單曲循環，點擊切換為全部曲目循環");
+        synth.loopMode = "one"; iconLoopAll.style.display = "none"; iconLoopOne.style.display = "block";
+        btnLoop.setAttribute("aria-pressed", "true"); btnLoop.setAttribute("aria-label", "循環模式：單曲循環");
         showToast("已切換為：單曲循環", true, true);
       } else {
-        synth.loopMode = "all";
-        iconLoopAll.style.display = "block";
-        iconLoopOne.style.display = "none";
-        btnLoop.setAttribute("aria-pressed", "false");
-        btnLoop.setAttribute("aria-label", "循環模式：目前為全部曲目循環，點擊切換為單曲循環");
+        synth.loopMode = "all"; iconLoopAll.style.display = "block"; iconLoopOne.style.display = "none";
+        btnLoop.setAttribute("aria-pressed", "false"); btnLoop.setAttribute("aria-label", "循環模式：全部曲目循環");
         showToast("已切換為：全部曲目循環", true, true);
       }
     });
@@ -2339,366 +1547,183 @@
     let isSeeking = false;
     function handleSeekPointer(clientX) {
       const rect = progressBarArea.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      synth.seekToBeat(ratio * synth.totalBeats);
+      synth.seekToBeat(Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) * synth.totalBeats);
       updateProgressUI();
     }
-
-    progressBarArea.addEventListener("pointerdown", (e) => {
-      isSeeking = true;
-      progressBarArea.setPointerCapture(e.pointerId);
-      handleSeekPointer(e.clientX);
-    });
-
-    progressBarArea.addEventListener("pointermove", (e) => {
-      if (!isSeeking) return;
-      handleSeekPointer(e.clientX);
-    });
-
+    progressBarArea.addEventListener("pointerdown", (e) => { isSeeking = true; progressBarArea.setPointerCapture(e.pointerId); handleSeekPointer(e.clientX); });
+    progressBarArea.addEventListener("pointermove", (e) => { if (isSeeking) handleSeekPointer(e.clientX); });
     progressBarArea.addEventListener("pointerup", (e) => {
-      if (isSeeking) {
-        isSeeking = false;
-        progressBarArea.releasePointerCapture(e.pointerId);
-        announceScreenReader(`跳轉至第 ${Math.floor(synth.getElapsedSeconds())} 秒`, true);
-      }
+      if (isSeeking) { isSeeking = false; progressBarArea.releasePointerCapture(e.pointerId); announceScreenReader(`跳轉至第 ${Math.floor(synth.getElapsedSeconds())} 秒`, true); }
     });
-
-    // 進度條支援鍵盤左右方向鍵微調 5 秒
     progressBarArea.addEventListener("keydown", (e) => {
-      const beatsPerSec = synth.getEffectiveBpm() / 60;
+      const bps = synth.getEffectiveBpm() / 60;
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-        e.preventDefault();
-        e.stopPropagation();
-        const deltaSec = e.key === "ArrowRight" ? 5 : -5;
-        synth.seekToBeat(synth.currentBeat + deltaSec * beatsPerSec);
+        e.preventDefault(); e.stopPropagation();
+        synth.seekToBeat(synth.currentBeat + (e.key === "ArrowRight" ? 5 : -5) * bps);
         updateProgressUI();
-        announceScreenReader(`第 ${Math.floor(synth.getElapsedSeconds())} 秒，共 ${Math.floor(synth.getTotalSeconds())} 秒`, true);
+        announceScreenReader(`第 ${Math.floor(synth.getElapsedSeconds())} 秒`, true);
       }
     });
 
-    // 切換樂器音色輔助函式（供點擊與鍵盤 1-8 快捷鍵共用）
     function switchInstrument(toneKey) {
       const inst = INSTRUMENT_INFO[toneKey];
       if (!inst) return;
       document.querySelectorAll("#toneGroup .chip-btn").forEach(b => {
         const isSelected = b.dataset.tone === toneKey;
-        b.classList.toggle("active", isSelected);
-        b.setAttribute("aria-checked", isSelected ? "true" : "false");
+        b.classList.toggle("active", isSelected); b.setAttribute("aria-checked", isSelected ? "true" : "false");
       });
-      synth.setTone(toneKey);
-      updatePlayerUI();
-      showToast(`樂器切換為「${inst.name}」（${inst.desc}）`, true, true);
+      synth.setTone(toneKey); updatePlayerUI();
+      showToast(`樂器切換為「${inst.name}」`, true, true);
     }
+    document.querySelectorAll("#toneGroup .chip-btn").forEach(btn => btn.addEventListener("click", () => switchInstrument(btn.dataset.tone)));
 
-    document.querySelectorAll("#toneGroup .chip-btn").forEach((btn) => {
+    document.querySelectorAll("#speedGroup .chip-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        switchInstrument(btn.dataset.tone);
+        document.querySelectorAll("#speedGroup .chip-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-checked", "false"); });
+        btn.classList.add("active"); btn.setAttribute("aria-checked", "true");
+        const speed = parseFloat(btn.dataset.speed); synth.setSpeed(speed); updatePlayerUI();
+        showToast(`速度調整為 ${speed.toFixed(1)} 倍`, true, true);
       });
     });
 
-    document.querySelectorAll("#speedGroup .chip-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#speedGroup .chip-btn").forEach(b => {
-          b.classList.remove("active");
-          b.setAttribute("aria-checked", "false");
-        });
-        btn.classList.add("active");
-        btn.setAttribute("aria-checked", "true");
-        const speed = parseFloat(btn.dataset.speed);
-        synth.setSpeed(speed);
-        updatePlayerUI();
-        showToast(`節拍速度調整為 ${speed.toFixed(1)} 倍`, true, true);
-      });
-    });
-
+    let savedVolumeBeforeMute = 80;
     function adjustVolume(newPercent, announce = false) {
       const clamped = Math.max(0, Math.min(100, Math.round(newPercent)));
-      volumeSlider.value = clamped;
-      volumeText.textContent = clamped + "%";
+      volumeSlider.value = clamped; volumeText.textContent = clamped + "%";
       volumeSlider.setAttribute("aria-valuetext", `音量百分之 ${clamped}`);
       synth.setVolume(clamped / 100);
-      if (announce) {
-        showToast(`音量 ${clamped}%`, true, true);
-      }
+      if (announce) showToast(`音量 ${clamped}%`, true, true);
     }
+    volumeSlider.addEventListener("input", () => adjustVolume(parseInt(volumeSlider.value, 10), false));
+    volumeSlider.addEventListener("change", () => announceScreenReader(`音量百分之 ${volumeSlider.value}`, true));
 
-    volumeSlider.addEventListener("input", () => {
-      adjustVolume(parseInt(volumeSlider.value, 10), false);
-    });
-
-    volumeSlider.addEventListener("change", () => {
-      announceScreenReader(`音量百分之 ${volumeSlider.value}`, true);
-    });
-
-    // 全域鍵盤快捷鍵支援（不干擾滑桿與原生按鈕操作）
-    let savedVolumeBeforeMute = 80;
     const toneKeysOrder = ["musicbox", "celesta", "organ", "bells", "strings", "epiano", "brass", "chiptune"];
-
     document.addEventListener("keydown", (e) => {
       const activeTag = document.activeElement ? document.activeElement.tagName : "";
       if (activeTag === "INPUT") return;
-
-      // 空白鍵：當焦點不在按鈕上時切換播放/暫停
-      if (e.code === "Space" && activeTag !== "BUTTON") {
-        e.preventDefault();
-        btnPlayPause.click();
-        return;
-      }
-
-      // 數字鍵 1~8：快速切換 8 種經典聖誕樂器
+      if (e.code === "Space" && activeTag !== "BUTTON") { e.preventDefault(); btnPlayPause.click(); return; }
       if (e.key >= "1" && e.key <= "8" && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const idx = parseInt(e.key, 10) - 1;
-        if (toneKeysOrder[idx]) {
-          e.preventDefault();
-          switchInstrument(toneKeysOrder[idx]);
-        }
+        if (toneKeysOrder[idx]) { e.preventDefault(); switchInstrument(toneKeysOrder[idx]); }
         return;
       }
-
-      // 左右方向鍵（焦點不在進度條或單選群組時）：上一首 / 下一首
       if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && document.activeElement !== progressBarArea) {
-        const inRadioGroup = document.activeElement && document.activeElement.getAttribute("role") === "radio";
-        if (!inRadioGroup) {
-          e.preventDefault();
-          if (e.key === "ArrowLeft") btnPrev.click();
-          else btnNext.click();
-        }
+        const inRadio = document.activeElement && document.activeElement.getAttribute("role") === "radio";
+        if (!inRadio) { e.preventDefault(); if (e.key === "ArrowLeft") btnPrev.click(); else btnNext.click(); }
         return;
       }
-
-      // 上下方向鍵：調整音量 ±10%
       if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-        e.preventDefault();
-        const currentVol = parseInt(volumeSlider.value, 10);
-        adjustVolume(currentVol + (e.key === "ArrowUp" ? 10 : -10), true);
+        e.preventDefault(); adjustVolume(parseInt(volumeSlider.value, 10) + (e.key === "ArrowUp" ? 10 : -10), true);
         return;
       }
-
-      // M 鍵：靜音與恢復切換
       if (e.key === "m" || e.key === "M") {
         e.preventDefault();
-        const currentVol = parseInt(volumeSlider.value, 10);
-        if (currentVol > 0) {
-          savedVolumeBeforeMute = currentVol;
-          adjustVolume(0, true);
-        } else {
-          adjustVolume(savedVolumeBeforeMute || 80, true);
-        }
+        const cur = parseInt(volumeSlider.value, 10);
+        if (cur > 0) { savedVolumeBeforeMute = cur; adjustVolume(0, true); } else adjustVolume(savedVolumeBeforeMute || 80, true);
       }
     });
 
-    /**
-     * ============================================================================
-     * 5. 節慶氛圍 Canvas 動畫：背景柔和飄雪 + 聖誕樹、禮物盒、彩燈與音頻光條
-     * ============================================================================
-     */
     const snowCanvas = document.getElementById("snowCanvas");
     const snowCtx = snowCanvas.getContext("2d");
     const visCanvas = document.getElementById("visualizerCanvas");
     const visCtx = visCanvas.getContext("2d");
-
     let snowflakes = [];
     const freqData = new Uint8Array(32);
 
     function resizeCanvases() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      snowCanvas.width = window.innerWidth * dpr;
-      snowCanvas.height = window.innerHeight * dpr;
+      snowCanvas.width = window.innerWidth * dpr; snowCanvas.height = window.innerHeight * dpr;
       snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const rect = visCanvas.parentElement.getBoundingClientRect();
-      visCanvas.width = rect.width * dpr;
-      visCanvas.height = rect.height * dpr;
-      visCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (visCanvas.parentElement && visCanvas.parentElement.offsetHeight > 0) {
+        const rect = visCanvas.parentElement.getBoundingClientRect();
+        visCanvas.width = rect.width * dpr; visCanvas.height = rect.height * dpr;
+        visCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
     }
 
     function initSnowflakes() {
-      const count = window.innerWidth < 600 ? 40 : 68;
+      const count = window.innerWidth < 600 ? 36 : 64;
       snowflakes = Array.from({ length: count }, () => ({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 2.8 + 1.1,
-        speedY: Math.random() * 0.75 + 0.35,
-        drift: Math.random() * 0.5 - 0.25,
-        alpha: Math.random() * 0.55 + 0.25
+        x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+        r: Math.random() * 2.6 + 1.1, speedY: Math.random() * 0.7 + 0.35,
+        drift: Math.random() * 0.5 - 0.25, alpha: Math.random() * 0.55 + 0.25
       }));
     }
 
     function drawSnow() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      const w = window.innerWidth, h = window.innerHeight;
       snowCtx.clearRect(0, 0, w, h);
-
-      for (const flake of snowflakes) {
-        flake.y += flake.speedY;
-        flake.x += flake.drift + Math.sin(flake.y * 0.015) * 0.28;
-
-        if (flake.y > h + 5) {
-          flake.y = -5;
-          flake.x = Math.random() * w;
-        }
-        if (flake.x > w + 5) flake.x = -5;
-        if (flake.x < -5) flake.x = w + 5;
-
-        snowCtx.beginPath();
-        snowCtx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-        snowCtx.fillStyle = `rgba(255, 250, 240, ${flake.alpha})`;
-        snowCtx.fill();
+      for (const f of snowflakes) {
+        f.y += f.speedY; f.x += f.drift + Math.sin(f.y * 0.015) * 0.25;
+        if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+        if (f.x > w + 5) f.x = -5; if (f.x < -5) f.x = w + 5;
+        snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(255, 250, 240, ${f.alpha})`; snowCtx.fill();
       }
     }
 
     function drawVisualizer(nowMs) {
+      if (!visCanvas.parentElement || visCanvas.parentElement.offsetHeight <= 0) return;
       const rect = visCanvas.parentElement.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
+      const w = rect.width, h = rect.height;
       visCtx.clearRect(0, 0, w, h);
 
       let energy = 0;
       if (synth.analyser && synth.isPlaying) {
         synth.analyser.getByteFrequencyData(freqData);
         for (let i = 0; i < 16; i++) energy += freqData[i];
-        energy = energy / (16 * 255);
-      } else {
-        freqData.fill(0);
-      }
+        energy /= (16 * 255);
+      } else freqData.fill(0);
 
-      const auraGrad = visCtx.createRadialGradient(w * 0.5, h * 0.45, 8, w * 0.5, h * 0.5, w * 0.45);
-      auraGrad.addColorStop(0, synth.isPlaying ? "rgba(255, 217, 125, 0.24)" : "rgba(255, 217, 125, 0.08)");
-      auraGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
-      visCtx.fillStyle = auraGrad;
-      visCtx.fillRect(0, 0, w, h);
-
-      visCtx.fillStyle = "rgba(255, 250, 240, 0.14)";
-      visCtx.beginPath();
-      visCtx.ellipse(w * 0.5, h + 14, w * 0.55, 24, 0, Math.PI, Math.PI * 2);
-      visCtx.fill();
-
-      const barCount = 26;
-      const barGap = 4;
-      const totalBarsWidth = w - 28;
-      const barWidth = Math.max(3, (totalBarsWidth - barGap * (barCount - 1)) / barCount);
-
+      const barCount = 24, barGap = 4;
+      const barWidth = Math.max(3, (w - 28 - barGap * (barCount - 1)) / barCount);
       for (let i = 0; i < barCount; i++) {
         const rawVal = synth.isPlaying ? (freqData[i % 20] || 0) / 255 : 0.05 + 0.025 * Math.sin(nowMs * 0.003 + i * 0.5);
-        const barHeight = Math.max(4, rawVal * (h * 0.46));
-        const x = 14 + i * (barWidth + barGap);
-        const y = h - barHeight - 5;
-
-        const grad = visCtx.createLinearGradient(0, y, 0, h - 5);
-        grad.addColorStop(0, "rgba(255, 217, 125, 0.88)");
-        grad.addColorStop(1, "rgba(220, 53, 53, 0.38)");
-
+        const barHeight = Math.max(3, rawVal * (h * 0.48));
+        const x = 14 + i * (barWidth + barGap), y = h - barHeight - 4;
+        const grad = visCtx.createLinearGradient(0, y, 0, h - 4);
+        grad.addColorStop(0, "rgba(255, 217, 125, 0.88)"); grad.addColorStop(1, "rgba(220, 53, 53, 0.35)");
         visCtx.fillStyle = grad;
-        visCtx.beginPath();
-        visCtx.roundRect(x, y, barWidth, barHeight, 3);
-        visCtx.fill();
+        visCtx.beginPath(); visCtx.roundRect(x, y, barWidth, barHeight, 3); visCtx.fill();
       }
 
-      const cx = w * 0.5;
-      const topY = Math.max(10, h * 0.1);
-      const treeHeight = h - topY - 10;
-      const scaleW = Math.min(1, treeHeight / 130);
-
-      visCtx.fillStyle = "#5c3a21";
-      visCtx.fillRect(cx - 6 * scaleW, topY + treeHeight - 10 * scaleW, 12 * scaleW, 10 * scaleW);
-
+      const cx = w * 0.5, topY = Math.max(6, h * 0.08), treeHeight = h - topY - 6;
+      const scaleW = Math.min(1, treeHeight / 120);
       const tiers = [
-        { yTop: topY + 7 * scaleW, yBot: topY + treeHeight * 0.48, halfW: 34 * scaleW },
-        { yTop: topY + treeHeight * 0.28, yBot: topY + treeHeight * 0.72, halfW: 52 * scaleW },
-        { yTop: topY + treeHeight * 0.50, yBot: topY + treeHeight - 9 * scaleW, halfW: 68 * scaleW }
+        { yTop: topY + 6 * scaleW, yBot: topY + treeHeight * 0.48, halfW: 32 * scaleW },
+        { yTop: topY + treeHeight * 0.28, yBot: topY + treeHeight * 0.72, halfW: 48 * scaleW },
+        { yTop: topY + treeHeight * 0.50, yBot: topY + treeHeight - 6 * scaleW, halfW: 64 * scaleW }
       ];
-
       tiers.forEach((t, idx) => {
-        visCtx.beginPath();
-        visCtx.moveTo(cx, t.yTop);
-        visCtx.lineTo(cx - t.halfW, t.yBot);
-        visCtx.lineTo(cx + t.halfW, t.yBot);
-        visCtx.closePath();
-        visCtx.fillStyle = idx % 2 === 0 ? "#21784b" : "#19613c";
-        visCtx.fill();
-        visCtx.strokeStyle = "rgba(255, 217, 125, 0.48)";
-        visCtx.lineWidth = 1.2;
-        visCtx.stroke();
+        visCtx.beginPath(); visCtx.moveTo(cx, t.yTop); visCtx.lineTo(cx - t.halfW, t.yBot); visCtx.lineTo(cx + t.halfW, t.yBot);
+        visCtx.closePath(); visCtx.fillStyle = idx % 2 === 0 ? "#21784b" : "#19613c"; visCtx.fill();
+        visCtx.strokeStyle = "rgba(255, 217, 125, 0.45)"; visCtx.lineWidth = 1.2; visCtx.stroke();
       });
 
-      const baseY = topY + treeHeight;
-      visCtx.fillStyle = "#dc3535";
-      visCtx.fillRect(cx - 46 * scaleW, baseY - 12 * scaleW, 16 * scaleW, 12 * scaleW);
-      visCtx.fillStyle = "#ffd97d";
-      visCtx.fillRect(cx - 39 * scaleW, baseY - 12 * scaleW, 2.5 * scaleW, 12 * scaleW);
-
-      visCtx.fillStyle = "#2b8a57";
-      visCtx.fillRect(cx + 30 * scaleW, baseY - 10 * scaleW, 14 * scaleW, 10 * scaleW);
-      visCtx.fillStyle = "#ff595e";
-      visCtx.fillRect(cx + 36 * scaleW, baseY - 10 * scaleW, 2.5 * scaleW, 10 * scaleW);
-
-      const starScale = (0.85 + 0.2 * scaleW) * (1 + energy * 0.35);
-      visCtx.save();
-      visCtx.translate(cx, topY + 6 * scaleW);
-      visCtx.scale(starScale, starScale);
-      visCtx.fillStyle = "#ffe07d";
-      visCtx.shadowColor = "#ffd15c";
-      visCtx.shadowBlur = synth.isPlaying ? 16 : 8;
+      const starScale = (0.75 + 0.25 * scaleW) * (1 + energy * 0.35);
+      visCtx.save(); visCtx.translate(cx, topY + 5 * scaleW); visCtx.scale(starScale, starScale);
+      visCtx.fillStyle = "#ffe07d"; visCtx.shadowColor = "#ffd15c"; visCtx.shadowBlur = synth.isPlaying ? 14 : 6;
       visCtx.beginPath();
       for (let i = 0; i < 10; i++) {
-        const r = i % 2 === 0 ? 10 : 4.2;
-        const angle = (Math.PI / 5) * i - Math.PI / 2;
-        const px = Math.cos(angle) * r;
-        const py = Math.sin(angle) * r;
-        if (i === 0) visCtx.moveTo(px, py);
-        else visCtx.lineTo(px, py);
+        const r = i % 2 === 0 ? 9 : 4, angle = (Math.PI / 5) * i - Math.PI / 2;
+        if (i === 0) visCtx.moveTo(Math.cos(angle) * r, Math.sin(angle) * r);
+        else visCtx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
       }
-      visCtx.closePath();
-      visCtx.fill();
-      visCtx.restore();
-
-      const ornaments = [
-        { dx: -12, dy: 0.32, color: "#ff595e" },
-        { dx: 14, dy: 0.36, color: "#ffca3a" },
-        { dx: -24, dy: 0.54, color: "#6ee7b7" },
-        { dx: 5, dy: 0.52, color: "#ff595e" },
-        { dx: 25, dy: 0.58, color: "#93c5fd" },
-        { dx: -34, dy: 0.78, color: "#ffca3a" },
-        { dx: -8, dy: 0.75, color: "#93c5fd" },
-        { dx: 16, dy: 0.80, color: "#ff595e" },
-        { dx: 36, dy: 0.82, color: "#6ee7b7" }
-      ];
-
-      const beatPulse = synth.isPlaying ? Math.sin(synth.currentBeat * Math.PI) : 0;
-      ornaments.forEach((orn, idx) => {
-        const active = synth.isPlaying && ((Math.floor(synth.currentBeat) + idx) % 2 === 0);
-        const radius = (active ? 3.8 + Math.abs(beatPulse) * 1.4 : 3.0) * Math.max(0.8, scaleW);
-
-        visCtx.save();
-        visCtx.beginPath();
-        visCtx.arc(cx + orn.dx * scaleW, topY + treeHeight * orn.dy, radius, 0, Math.PI * 2);
-        visCtx.fillStyle = orn.color;
-        if (active) {
-          visCtx.shadowColor = orn.color;
-          visCtx.shadowBlur = 11;
-        }
-        visCtx.fill();
-        visCtx.restore();
-      });
+      visCtx.closePath(); visCtx.fill(); visCtx.restore();
     }
 
     function mainAnimationLoop(nowMs) {
       drawSnow();
       drawVisualizer(nowMs);
-
-      if (synth.isPlaying && !isSeeking) {
-        updateProgressUI();
-      }
-
+      if (synth.isPlaying && !isSeeking) updateProgressUI();
       requestAnimationFrame(mainAnimationLoop);
     }
 
-    window.addEventListener("resize", () => {
-      resizeCanvases();
-    });
-
+    window.addEventListener("resize", resizeCanvases);
     window.onload = function () {
+      let savedScale = "large";
+      try { const stored = localStorage.getItem("holiday_walkman_font_scale"); if (stored) savedScale = stored; } catch (e) {}
+      applyFontScale(savedScale, false);
       resizeCanvases();
       initSnowflakes();
       synth.loadSong(0, false);
